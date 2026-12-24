@@ -1,1325 +1,406 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Alireza Kheirandish — Ph.D. student at Georgia Tech working on diffusion models for inverse problems.">
-<link rel="icon" type="image/png" href="data:image/png;base64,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">
-<link rel="apple-touch-icon" href="assets/profile.jpg">
-<style>html{color-scheme:dark} :root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)} img{max-width:100%} [hidden]{display:none!important}</style>
-<title>Alireza</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Caveat:wght@500;700&display=swap">
+<title>A Christmas tree for you</title>
+<meta name="description" content="A little 3D tree, six gifts, and somebody small asleep in each one.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="A Christmas tree for you">
+<meta property="og:description" content="Decorate it, open the gifts, and adopt whoever wakes up. From Al">
+<meta property="og:url" content="https://kheirali.github.io/christmas/">
+<meta property="og:image" content="https://kheirali.github.io/christmas/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23a81d2b'/%3E%3Cpath d='M16 7l8 10h-4l5 7H7l5-7H8z' fill='%232f8a4f'/%3E%3Ccircle cx='16' cy='7' r='2.6' fill='%23f6c25b'/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Shrikhand&display=swap">
 <style>
-/* Layout: a full-viewport simulated desktop — fixed menu bar on top, a dock at the bottom,
-   and draggable app windows in between. Dark-first (macOS dark), light mode via Settings. */
-:root {
-  --fg: #f2f1ec;
-  --muted: #a3a29c;
-  --faint: #6f6e69;
-  --rule: rgba(255,255,255,.09);
-  --win: rgba(38,38,42,.92);
-  --win-solid: #28282c;
-  --side: rgba(26,26,29,.82);
-  --field: rgba(255,255,255,.07);
-  --hover: rgba(255,255,255,.06);
-  --sel: rgba(255,255,255,.12);
-  --accent: #4f8cff;
-  --accent-ink: #9cc0ff;
-  --notes: #f5c541;
-  --remind: #ff7a45;
-  --term-bg: #121214;
-  --term-fg: #d6f5c9;
-  --bar: rgba(20,20,22,.55);
-  --dock: rgba(40,40,44,.55);
-  --shadow: 0 30px 70px rgba(0,0,0,.55), 0 0 0 1px rgba(0,0,0,.5), inset 0 0 0 1px rgba(255,255,255,.06);
-  --ui: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  --mono: "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace;
-  color-scheme: dark;
-}
-@media (prefers-color-scheme: light) {
-  :root:not([data-theme="dark"]) {
-    --fg: #1d1d1f; --muted: #6e6e73; --faint: #a1a1a6; --rule: rgba(0,0,0,.08);
-    --win: rgba(255,255,255,.9); --win-solid: #ffffff; --side: rgba(242,242,247,.82);
-    --field: rgba(0,0,0,.05); --hover: rgba(0,0,0,.04); --sel: rgba(0,0,0,.08);
-    --accent: #2f6fe4; --accent-ink: #1d4fb4; --notes: #e0a800; --remind: #ff6a2f;
-    --bar: rgba(255,255,255,.45); --dock: rgba(255,255,255,.45);
-    --shadow: 0 30px 70px rgba(0,0,0,.28), 0 0 0 1px rgba(0,0,0,.12);
-    color-scheme: light;
-  }
-}
-:root[data-theme="light"] {
-  --fg: #1d1d1f; --muted: #6e6e73; --faint: #a1a1a6; --rule: rgba(0,0,0,.08);
-  --win: rgba(255,255,255,.9); --win-solid: #ffffff; --side: rgba(242,242,247,.82);
-  --field: rgba(0,0,0,.05); --hover: rgba(0,0,0,.04); --sel: rgba(0,0,0,.08);
-  --accent: #2f6fe4; --accent-ink: #1d4fb4; --notes: #e0a800; --remind: #ff6a2f;
-  --bar: rgba(255,255,255,.45); --dock: rgba(255,255,255,.45);
-  --shadow: 0 30px 70px rgba(0,0,0,.28), 0 0 0 1px rgba(0,0,0,.12);
-  color-scheme: light;
-}
-* { box-sizing: border-box; }
-html, body { height: 100%; }
-body {
-  margin: 0; background: #16182a; color: var(--fg);
-  font-family: var(--ui); font-size: 14px; line-height: 1.5;
-  overflow: hidden; -webkit-font-smoothing: antialiased;
-  padding-left: max(0px, env(safe-area-inset-left, 0px));
-  padding-right: max(0px, env(safe-area-inset-right, 0px));
-  padding-block: 0;
-}
-a { color: var(--accent-ink); text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--accent) 45%, transparent); text-underline-offset: 2px; }
-button { font: inherit; color: inherit; }
-button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-#wall { position: fixed; inset: 0; width: 100%; height: 100%; display: block; z-index: 0; }
-
-/* Menu bar */
-#bar {
-  position: fixed; top: 0; left: 0; right: 0; height: 28px; z-index: 50;
-  display: flex; align-items: center; gap: 1.2rem; font-size: 13px; font-weight: 500;
-  background: var(--bar); backdrop-filter: blur(30px) saturate(1.4); -webkit-backdrop-filter: blur(30px) saturate(1.4);
-  padding-left: max(14px, env(safe-area-inset-left, 0px)); padding-right: max(14px, env(safe-area-inset-right, 0px));
-  padding-top: env(safe-area-inset-top, 0px); box-sizing: content-box;
-}
-#bar .logo { width: 24px; height: 22px; border: none; padding: 0; background: none; cursor: pointer; display: grid; place-items: center; border-radius: 5px; }
-#bar .logo i { width: 15px; height: 15px; border-radius: 50%; background: conic-gradient(from 200deg, var(--accent), #c084fc, #f472b6, var(--accent)); display: block; }
-#bar .logo[aria-expanded="true"] { background: var(--sel); }
-#bar .appname { font-weight: 700; }
-#bar .menus { display: flex; gap: 2px; color: var(--fg); }
-#bar .menus > button { background: none; border: none; padding: 2px 9px; border-radius: 5px; cursor: pointer; font: inherit; color: var(--fg); }
-#bar .menus > button[aria-expanded="true"] { background: var(--sel); }
-.dd { position: fixed; top: calc(30px + env(safe-area-inset-top, 0px)); min-width: 220px; background: var(--win-solid); border-radius: 9px; padding: 5px; box-shadow: var(--shadow); z-index: 90; font-size: 13px; font-weight: 400; }
-.dd[hidden] { display: none !important; }
-.dd button, .dd a { display: flex; justify-content: space-between; gap: 16px; width: 100%; text-align: left; background: none; border: none; padding: 5px 10px; border-radius: 5px; cursor: pointer; color: var(--fg); text-decoration: none; font: inherit; }
-.dd button:hover, .dd a:hover, .dd button:focus-visible, .dd a:focus-visible { background: var(--accent); color: #fff; outline: none; }
-.dd button:hover .k, .dd a:hover .k { color: rgba(255,255,255,.8); }
-.dd hr { border: 0; border-top: 1px solid var(--rule); margin: 4px 6px; }
-.dd .k { color: var(--muted); font-size: 12px; }
-#sleep { position: fixed; inset: 0; background: #000; z-index: 100; cursor: pointer; display: grid; place-items: center; color: #555; font-size: 13px; }
-#sleep[hidden] { display: none !important; }
-#bar .right { margin-left: auto; display: flex; gap: .9rem; align-items: center; font-weight: 500; }
-#bar .right button { background: none; border: none; cursor: pointer; padding: 0 2px; display: inline-flex; }
-#bar svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-#clock { font-variant-numeric: tabular-nums; white-space: nowrap; }
-@media (max-width: 720px) { #bar .menus { display: none; } }
-
-/* Desktop files */
-#desk { position: fixed; top: calc(28px + env(safe-area-inset-top, 0px) + 18px); right: max(16px, env(safe-area-inset-right, 0px)); z-index: 1; display: grid; gap: 14px; }
-.dfile { width: 84px; background: none; border: none; cursor: pointer; display: grid; justify-items: center; gap: 4px; padding: 6px 2px; border-radius: 6px; text-decoration: none; }
-.dfile:hover { background: rgba(255,255,255,.08); }
-.dfile .ic { width: 46px; height: 56px; background: #f4f4f6; border-radius: 3px 10px 3px 3px; position: relative; box-shadow: 0 2px 6px rgba(0,0,0,.35); }
-.dfile .ic::before { content: ""; position: absolute; right: 0; top: 0; border-style: solid; border-width: 0 12px 12px 0; border-color: transparent #c9c9ce #c9c9ce transparent; border-radius: 0 0 0 3px; }
-.dfile .ic span { position: absolute; left: 0; right: 0; bottom: 6px; text-align: center; font: 700 9px var(--mono); color: #c0392b; letter-spacing: .04em; }
-.dfile .ic i { position: absolute; left: 8px; right: 8px; height: 2px; background: #c9c9ce; border-radius: 1px; }
-.dfile .ic i:nth-of-type(1) { top: 16px; } .dfile .ic i:nth-of-type(2) { top: 22px; } .dfile .ic i:nth-of-type(3) { top: 28px; right: 18px; }
-.dfile b { font-weight: 500; font-size: 11.5px; line-height: 1.25; color: #fff; text-shadow: 0 1px 3px rgba(0,0,0,.8); text-align: center; word-break: break-word; }
-body.wall-cat .dfile b { color: #1d1d1f; text-shadow: 0 1px 2px rgba(255,255,255,.9); }
-@media (max-width: 720px) { #desk { display: none; } }
-
-/* Windows */
-.win {
-  position: fixed; z-index: 10; display: flex; flex-direction: column;
-  width: min(820px, calc(100vw - 32px)); height: min(540px, calc(100vh - 160px));
-  background: var(--win); backdrop-filter: blur(40px) saturate(1.6); -webkit-backdrop-filter: blur(40px) saturate(1.6);
-  border-radius: 12px; box-shadow: var(--shadow); overflow: hidden; color: var(--fg);
-  min-width: 0;
-}
-.win[hidden] { display: none !important; }
-.win.max { top: calc(28px + env(safe-area-inset-top, 0px)) !important; left: 0 !important; width: 100vw !important; height: calc(100vh - 28px - env(safe-area-inset-top, 0px) - 92px) !important; border-radius: 0; }
-.win.dragging { user-select: none; transition: none; }
-.titlebar { height: 38px; flex: none; display: flex; align-items: center; justify-content: center; position: relative; font-size: 13px; font-weight: 600; color: var(--muted); border-bottom: 1px solid var(--rule); cursor: default; touch-action: none; }
-.win.focused .titlebar { color: var(--fg); }
-.lights { position: absolute; left: 12px; top: 12px; display: flex; gap: 8px; }
-.lights button { width: 12px; height: 12px; border-radius: 50%; border: 1px solid rgba(0,0,0,.25); padding: 0; cursor: pointer; background: #4a4a4e; }
-.win.focused .lights .c { background: #ff5f57; } .win.focused .lights .m { background: #febc2e; } .win.focused .lights .z { background: #28c840; }
-.lights button span { display: none; }
-.body { flex: 1; display: flex; min-height: 0; }
-.side { width: 220px; flex: none; background: var(--side); border-right: 1px solid var(--rule); overflow-y: auto; padding: 10px 8px; display: flex; flex-direction: column; gap: 2px; }
-.main { flex: 1; min-width: 0; overflow-y: auto; }
-.side .grp { font-size: 11px; font-weight: 600; color: var(--faint); text-transform: uppercase; letter-spacing: .04em; padding: 10px 10px 4px; }
-.side .item { display: block; width: 100%; text-align: left; background: none; border: none; border-radius: 6px; padding: 6px 10px; cursor: pointer; line-height: 1.35; }
-.side .item:hover { background: var(--hover); }
-.side .item.on { background: var(--sel); }
-.side .item b { display: block; font-weight: 600; font-size: 13px; }
-.side .item small { display: block; color: var(--muted); font-size: 11.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.side .item small time { color: var(--fg); margin-right: 4px; }
-.search { margin: 0 2px 6px; background: var(--field); border-radius: 7px; padding: 5px 9px; font-size: 12px; color: var(--faint); display: flex; gap: 6px; align-items: center; }
-.back { display: none; background: none; border: none; color: var(--accent-ink); cursor: pointer; padding: 6px 10px; font-weight: 600; }
-.panel { padding: 1rem 2rem 2.5rem; max-width: 46rem; }
-.panel h1 { font-size: 1.55rem; font-weight: 700; margin: .2rem 0 .8rem; letter-spacing: -.01em; text-wrap: balance; }
-.panel .stamp { text-align: center; font-size: 11.5px; color: var(--faint); margin-bottom: .5rem; }
-.panel p, .panel li { font-size: 14.5px; line-height: 1.6; }
-.panel p { margin: 0 0 .85rem; }
-.panel h3 { font-size: 1rem; margin: 1.2rem 0 .4rem; }
-.panel ul { padding-left: 1.2rem; margin: 0 0 .85rem; }
-.panel .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 1rem; }
-.panel .tags span, .panel .tags a { font-size: 11.5px; padding: 2px 9px; border-radius: 999px; background: var(--field); color: var(--muted); text-decoration: none; }
-.panel .tags a:hover { color: var(--fg); background: var(--sel); }
-
-/* Finder-style papers */
-.cols { flex: 1; min-width: 0; display: flex; flex-direction: column; }
-.tbl { width: 100%; border-collapse: collapse; font-size: 13px; }
-.tbl th { text-align: left; font-weight: 500; color: var(--muted); font-size: 11.5px; padding: 8px 12px; border-bottom: 1px solid var(--rule); position: sticky; top: 0; background: var(--win-solid); }
-.tbl td { padding: 7px 12px; border-bottom: 1px solid var(--rule); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 0; }
-.tbl td:first-child { width: 100%; }
-.tbl td:not(:first-child), .tbl th:not(:first-child) { width: 1%; max-width: none; white-space: nowrap; }
-.tbl tr { cursor: default; }
-.tbl tbody tr:nth-child(even) { background: var(--hover); }
-.tbl tbody tr:hover { background: var(--sel); }
-.tbl tbody tr.on { background: var(--accent); color: #fff; }
-.tbl tbody tr.on td { color: #fff; }
-.tbl .fi { display: inline-block; width: 12px; height: 15px; background: #f4f4f6; border-radius: 1px 4px 1px 1px; vertical-align: -3px; margin-right: 8px; box-shadow: 0 0 0 1px rgba(0,0,0,.15); }
-.tblwrap { overflow: auto; flex: 1; }
-.preview { flex: none; border-top: 1px solid var(--rule); padding: 14px 18px; font-size: 13px; background: var(--side); max-height: 46%; overflow-y: auto; }
-.preview h3 { margin: 0 0 4px; font-size: 14px; line-height: 1.35; }
-.preview .au { color: var(--muted); margin: 0 0 6px; }
-.preview .au b { color: var(--fg); font-weight: 600; }
-.preview .acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
-.btn { font-size: 12px; font-weight: 500; padding: 4px 11px; border-radius: 6px; border: 1px solid var(--rule); background: var(--field); cursor: pointer; text-decoration: none; color: var(--fg); }
-.btn:hover { background: var(--sel); }
-.btn.pri { background: var(--accent); color: #fff; border-color: transparent; }
-pre.bib { font: 11.5px/1.5 var(--mono); background: var(--term-bg); color: #e6e6e6; padding: 10px 12px; border-radius: 8px; margin: 10px 0 0; overflow-x: auto; }
-
-/* Terminal */
-.term { flex: 1; min-width: 0; background: var(--term-bg); color: var(--term-fg); font: 12.5px/1.55 var(--mono); padding: 12px 14px; overflow-y: auto; cursor: text; }
-.term .out { white-space: pre-wrap; word-break: break-word; }
-.term .p { color: #7dc4ff; } .term .h { color: #ffd479; } .term .d { color: #8e8e93; } .term .ok { color: #7ee787; } .term a { color: #9cc0ff; }
-.term .line { display: flex; gap: 0; }
-.term input { flex: 1; min-width: 0; background: none; border: none; color: inherit; font: inherit; outline: none; padding: 0; caret-color: var(--term-fg); }
-
-/* Reminders */
-.rem { padding: 14px 20px 20px; }
-.rem h2 { color: var(--remind); font-size: 1.5rem; margin: 4px 0 10px; display: flex; justify-content: space-between; }
-.rem label { display: flex; align-items: flex-start; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--rule); cursor: pointer; }
-.rem input { appearance: none; width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid var(--faint); margin: 2px 0 0; flex: none; display: grid; place-items: center; cursor: pointer; }
-.rem input:checked { background: var(--remind); border-color: var(--remind); }
-.rem input:checked::after { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #fff; }
-.rem input:checked + span { color: var(--faint); text-decoration: line-through; }
-.rem small { display: block; color: var(--faint); font-size: 12px; }
-
-/* Mail */
-.mail { padding: 0; }
-.mail .row { display: flex; gap: 10px; padding: 9px 18px; border-bottom: 1px solid var(--rule); font-size: 13.5px; align-items: center; }
-.mail .row b { color: var(--muted); font-weight: 500; width: 64px; flex: none; }
-.mail .row code { font-family: var(--ui); user-select: all; }
-.mail .msg { padding: 18px; font-size: 14.5px; line-height: 1.6; max-width: 40rem; }
-.mail .sig { color: var(--muted); font-size: 13px; margin-top: 1.2rem; }
-.mail .links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
-
-/* Diffusion app */
-.diffwrap { flex: 1; min-width: 0; display: flex; flex-direction: column; }
-.diffwrap canvas { flex: 1; min-height: 0; width: 100%; max-width: 100%; display: block; background: var(--term-bg); }
-.diffbar { flex: none; display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; padding: 10px 14px; border-top: 1px solid var(--rule); font: 12px var(--mono); color: var(--muted); background: var(--side); }
-.diffbar label { display: inline-flex; gap: 6px; align-items: center; cursor: pointer; }
-.diffbar .legend { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-.diffbar .legend i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; margin-left: 10px; }
-.diffbar .legend i:first-child { margin-left: 0; }
-
-/* Settings */
-.set { padding: 0; }
-.set section { padding: 16px 20px; border-bottom: 1px solid var(--rule); }
-.set h2 { font-size: 13px; margin: 0 0 10px; color: var(--muted); font-weight: 600; }
-.seg { display: inline-flex; background: var(--field); border-radius: 8px; padding: 2px; }
-.seg button { border: none; background: none; padding: 5px 14px; border-radius: 6px; cursor: pointer; font-size: 13px; }
-.seg button[aria-pressed="true"] { background: var(--win-solid); box-shadow: 0 1px 3px rgba(0,0,0,.25); font-weight: 600; }
-.catnight { margin-top: 14px; display: grid; gap: 10px; }
-.catnight .row { display: flex; align-items: center; gap: 12px; font-size: 13.5px; flex-wrap: wrap; }
-.catnight .row > span:first-child, .catnight .row > label { min-width: 110px; color: var(--fg); }
-.catnight input[type="range"] { flex: 1; min-width: 120px; max-width: 260px; accent-color: var(--accent); }
-.catnight #nightval { font-variant-numeric: tabular-nums; color: var(--muted); min-width: 3.5ch; }
-.catnight .hint { margin: 0; font-size: 12px; color: var(--muted); }
-.walls { display: flex; gap: 10px; flex-wrap: wrap; }
-.walls button { width: 92px; height: 58px; border-radius: 8px; border: 2px solid transparent; cursor: pointer; padding: 0; }
-.walls button[aria-pressed="true"] { border-color: var(--accent); }
-.walls button span { font-size: 11px; font-weight: 600; color: #fff; text-shadow: 0 1px 3px rgba(0,0,0,.6); }
-.acct { display: flex; align-items: center; gap: 14px; padding: 18px 20px; border-bottom: 1px solid var(--rule); background: var(--side); }
-.acct .av { width: 64px; height: 64px; border-radius: 50%; overflow: hidden; flex: none; background: linear-gradient(135deg, #4f8cff, #c084fc); display: grid; place-items: center; color: #fff; font-weight: 700; font-size: 22px; box-shadow: 0 2px 8px rgba(0,0,0,.3); }
-.acct .av img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.acct b { display: block; font-size: 17px; font-weight: 700; }
-.acct small { display: block; color: var(--muted); font-size: 12.5px; line-height: 1.4; }
-.acct .chev { margin-left: auto; color: var(--faint); }
-.about { display: grid; grid-template-columns: auto 1fr; gap: 4px 16px; font-size: 13px; }
-.about dt { color: var(--muted); } .about dd { margin: 0; }
-.switch { display: inline-flex; align-items: center; gap: 10px; cursor: pointer; font-size: 13.5px; }
-.switch input { appearance: none; width: 38px; height: 22px; border-radius: 11px; background: var(--faint); position: relative; cursor: pointer; transition: background .2s; margin: 0; }
-.switch input::after { content: ""; position: absolute; top: 2px; left: 2px; width: 18px; height: 18px; border-radius: 50%; background: #fff; transition: transform .2s; }
-.switch input:checked { background: #34c759; } .switch input:checked::after { transform: translateX(16px); }
-
-/* Finder */
-.fpath { font-size: 12px; color: var(--muted); padding: 8px 16px; border-bottom: 1px solid var(--rule); display: flex; gap: 6px; align-items: center; }
-.fgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; padding: 14px; }
-.ffile { background: none; border: none; border-radius: 8px; padding: 10px 4px 8px; display: grid; justify-items: center; gap: 7px; cursor: pointer; text-decoration: none; color: var(--fg); font-size: 12px; line-height: 1.25; text-align: center; word-break: break-word; }
-.ffile:hover { background: var(--hover); }
-.ffile .fo { width: 58px; height: 44px; background: linear-gradient(#9ccaff, #5f9df0); border-radius: 4px 8px 6px 6px; position: relative; margin-top: 6px; }
-.ffile .fo::before { content: ""; position: absolute; top: -6px; left: 0; width: 24px; height: 8px; background: #5f9df0; border-radius: 3px 3px 0 0; }
-.ffile .doc { width: 40px; height: 50px; background: #f4f4f6; border-radius: 2px 9px 2px 2px; box-shadow: 0 1px 3px rgba(0,0,0,.3); position: relative; }
-.ffile .doc span { position: absolute; bottom: 5px; left: 0; right: 0; text-align: center; font: 700 8px var(--mono); color: #c0392b; letter-spacing: .04em; }
-.ffile .doc i { position: absolute; left: 7px; right: 7px; height: 2px; background: #cfcfd4; } .ffile .doc i:nth-of-type(1) { top: 13px; } .ffile .doc i:nth-of-type(2) { top: 18px; } .ffile .doc i:nth-of-type(3) { top: 23px; right: 15px; }
-.ffile .img { width: 58px; height: 44px; border-radius: 5px; background: linear-gradient(135deg, #f78fb3, #5b8def); box-shadow: 0 1px 3px rgba(0,0,0,.3); }
-.ffile .app { width: 48px; height: 48px; border-radius: 12px; }
-
-/* Safari */
-.saf .url { margin: 10px 14px; background: var(--field); border-radius: 8px; padding: 6px 12px; font-size: 12.5px; color: var(--muted); text-align: center; }
-.saf h2 { font-size: 12px; color: var(--muted); margin: 14px 18px 8px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
-.fav { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 10px; padding: 0 16px 16px; }
-.fav a { display: grid; justify-items: center; gap: 7px; text-decoration: none; color: var(--fg); font-size: 12px; text-align: center; padding: 10px 4px; border-radius: 10px; line-height: 1.25; }
-.fav a:hover { background: var(--hover); }
-.fav i { width: 54px; height: 54px; border-radius: 14px; display: grid; place-items: center; font: 700 19px var(--ui); color: #fff; font-style: normal; box-shadow: 0 3px 8px rgba(0,0,0,.25); }
-
-/* Messages */
-.msgs { flex: 1; min-width: 0; display: flex; flex-direction: column; }
-.thread { flex: 1; overflow-y: auto; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; }
-.thread .day { align-self: center; font-size: 11px; color: var(--faint); margin: 4px 0; }
-.bub { max-width: 80%; padding: 7px 12px; border-radius: 17px; font-size: 14px; line-height: 1.4; }
-.bub.me { align-self: flex-end; background: var(--accent); color: #fff; border-bottom-right-radius: 4px; }
-.bub.al { align-self: flex-start; background: var(--field); border-bottom-left-radius: 4px; }
-.bub a { color: inherit; }
-.chips { flex: none; display: flex; gap: 6px; flex-wrap: wrap; padding: 8px 12px; border-top: 1px solid var(--rule); background: var(--side); }
-.chips button { font-size: 12px; border: 1px solid var(--rule); background: var(--field); border-radius: 999px; padding: 4px 11px; cursor: pointer; }
-.chips button:hover { background: var(--sel); }
-.chips button:disabled { opacity: .4; cursor: default; }
-
-/* Photos */
-.ph { padding: 12px; }
-.ph h2 { font-size: 1.2rem; margin: 4px 6px 2px; }
-.ph .sub { font-size: 12px; color: var(--muted); margin: 0 6px 12px; }
-.pgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 6px; }
-.pgrid button { border: none; padding: 0; aspect-ratio: 1; max-width: 100%; border-radius: 6px; overflow: hidden; cursor: pointer; background: var(--field); position: relative; }
-.pgrid img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.pgrid .ph-empty { position: absolute; inset: 0; display: grid; place-items: center; align-content: center; gap: 4px; font-size: 11.5px; color: #fff; padding: 10px; text-align: center; text-shadow: 0 1px 3px rgba(0,0,0,.5); }
-.pgrid .ph-empty code { font: 10px var(--mono); opacity: .85; word-break: break-all; }
-.lb { position: fixed; inset: 0; z-index: 80; background: rgba(0,0,0,.9); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px; }
-.lb[hidden] { display: none !important; }
-.lb img { max-width: 100%; max-height: 78vh; border-radius: 6px; }
-.lb figure { margin: 0; text-align: center; max-width: 100%; }
-.lb figcaption { color: #eee; margin-top: 10px; font-size: 13px; }
-.lb .x, .lb .pv, .lb .nx { position: absolute; background: rgba(255,255,255,.14); border: none; color: #fff; width: 40px; height: 40px; border-radius: 50%; cursor: pointer; font-size: 20px; }
-.lb .x { top: calc(14px + env(safe-area-inset-top, 0px)); right: calc(16px + env(safe-area-inset-right, 0px)); }
-.lb .pv { left: calc(12px + env(safe-area-inset-left, 0px)); top: 50%; transform: translateY(-50%); }
-.lb .nx { right: calc(12px + env(safe-area-inset-right, 0px)); top: 50%; transform: translateY(-50%); }
-
-/* Dock */
-#dock {
-  position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(10px + env(safe-area-inset-bottom, 0px)); z-index: 60;
-  display: flex; gap: 6px; align-items: flex-end; padding: 7px 9px; border-radius: 20px;
-  background: var(--dock); backdrop-filter: blur(30px) saturate(1.5); -webkit-backdrop-filter: blur(30px) saturate(1.5);
-  box-shadow: 0 0 0 1px rgba(255,255,255,.12), 0 18px 40px rgba(0,0,0,.4);
-  max-width: calc(100vw - 24px);
-}
-.dk { position: relative; width: 52px; height: 52px; border: none; background: none; padding: 0; cursor: pointer; border-radius: 13px; transition: transform .18s ease; flex: none; }
-.dk svg { width: 52px; height: 52px; border-radius: 13px; display: block; box-shadow: 0 4px 10px rgba(0,0,0,.35); }
-.dk:hover { transform: translateY(-8px) scale(1.12); }
-.dk::after { content: ""; position: absolute; left: 50%; bottom: -5px; width: 4px; height: 4px; border-radius: 50%; background: var(--fg); transform: translateX(-50%); opacity: 0; }
-.dk.open::after { opacity: .9; }
-.dk .tip { position: absolute; bottom: 64px; left: 50%; transform: translateX(-50%); background: var(--win-solid); color: var(--fg); font-size: 12px; font-weight: 500; padding: 4px 10px; border-radius: 7px; white-space: nowrap; opacity: 0; pointer-events: none; box-shadow: 0 4px 14px rgba(0,0,0,.35), 0 0 0 1px var(--rule); transition: opacity .15s; }
-.dk:hover .tip { opacity: 1; }
-.dk.sep { width: 1px; height: 44px; background: var(--rule); border-radius: 0; margin: 0 4px 4px; cursor: default; }
-.dk.sep:hover { transform: none; }
-@media (max-width: 720px) {
-  #dock { gap: 2px; padding: 6px; border-radius: 16px; overflow-x: auto; }
-  .dk { width: 46px; height: 46px; } .dk svg { width: 46px; height: 46px; }
-  .dk:hover { transform: none; } .dk .tip { display: none; }
-}
-
-/* Mobile: windows fill the space between bar and dock; two-pane apps go list → detail */
-@media (max-width: 720px) {
-  .win, .win.max { top: calc(28px + env(safe-area-inset-top, 0px) + 8px) !important; left: 8px !important; width: calc(100vw - 16px) !important; height: calc(100vh - 28px - env(safe-area-inset-top, 0px) - 100px - env(safe-area-inset-bottom, 0px)) !important; border-radius: 12px; }
-  .win.split .side { width: 100%; border-right: none; }
-  .win.split .main { display: none; }
-  .win.split.detail .side { display: none; }
-  .win.split.detail .main { display: block; }
-  .win.split.detail .back { display: inline-block; }
-  .panel { padding: .6rem 1.1rem 2rem; }
-  .tbl td:nth-child(3), .tbl th:nth-child(3) { display: none; }
-}
-@media (prefers-reduced-motion: reduce) { .dk, .dk .tip, .switch input, .switch input::after { transition: none; } }
-.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-.toast { position: fixed; left: 50%; bottom: calc(96px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); background: var(--win-solid); color: var(--fg); padding: 8px 14px; border-radius: 10px; font-size: 13px; box-shadow: var(--shadow); z-index: 70; }
+/* One fixed palette in both themes: cranberry world, cream snow, pine panel, gold accent */
+:root{color-scheme:dark;--red:#a81d2b;--cream:#fff3e2;--pine:#0d3527;--pine2:#18503c;--ink:#2a0a10;--gold:#f6c25b;--pink:#ffc2ba}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--red);color:var(--cream);font:16px/1.5 Figtree,system-ui,sans-serif;overflow:hidden}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;min-height:44px;border-radius:10px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+[hidden]{display:none!important}
+#scene{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+#scene:active{cursor:grabbing}
+main{position:relative;height:100%;height:100dvh;display:grid;grid-template:auto minmax(0,1fr) auto/minmax(0,1fr);gap:8px;padding:16px;pointer-events:none}
+main button,main input,.log,.chips{pointer-events:auto}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-
 </head>
 <body>
-<canvas id="wall" aria-hidden="true"></canvas>
-
-<div id="bar" role="banner">
-  <button type="button" class="logo" data-menu="apple" aria-haspopup="true" aria-expanded="false" aria-label="Main menu"><i></i></button>
-  <span class="appname" id="appname">Finder</span>
-  <nav class="menus" aria-label="Menu bar">
-    <button type="button" data-menu="file" aria-haspopup="true" aria-expanded="false">File</button>
-    <button type="button" data-menu="edit" aria-haspopup="true" aria-expanded="false">Edit</button>
-    <button type="button" data-menu="view" aria-haspopup="true" aria-expanded="false">View</button>
-    <button type="button" data-menu="window" aria-haspopup="true" aria-expanded="false">Window</button>
-    <button type="button" data-menu="help" aria-haspopup="true" aria-expanded="false">Help</button>
-  </nav>
-  <span class="right">
-    <button type="button" id="themeBtn" aria-label="Toggle light or dark appearance" title="Toggle appearance">
-      <svg viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
-    </button>
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8.8a15 15 0 0 1 20 0M5.5 12.5a10 10 0 0 1 13 0M9 16a5 5 0 0 1 6 0M12 19.5h.01"/></svg>
-    <svg viewBox="0 0 28 14" aria-hidden="true" style="width:24px"><rect x="1" y="1.5" width="22" height="11" rx="3"/><rect x="3" y="3.5" width="17" height="7" rx="1.5" fill="currentColor" stroke="none"/><path d="M25 5v4"/></svg>
-    <span id="clock">—</span>
-  </span>
+<canvas id="scene" aria-label="A 3D Christmas tree on a music box with gifts around it. Drag to turn it."></canvas>
+<main>
+<style>
+header h1{font:400 clamp(32px,8.6vw,46px)/1.05 Shrikhand,Georgia,serif;margin:0;max-width:11em;padding-right:56px;overflow-wrap:anywhere}
+header p{margin:8px 0 0;max-width:44ch;text-wrap:pretty;font-size:16px;line-height:1.4}
+header .sig{font:400 22px/1.1 Shrikhand,Georgia,serif;color:var(--gold)}
+#music{position:absolute;top:14px;right:16px;width:48px;height:48px;border-radius:50%;background:var(--cream);color:var(--red);display:grid;place-items:center}
+#music svg{width:24px;height:24px}
+#music[aria-pressed=true]{background:var(--gold);color:var(--ink)}
+</style>
+<header>
+<h1>Merry Christmas<span id="who"></span></h1>
+<p>I wrote you a tree. Spin it, decorate it, and wake whoever is asleep in the gifts.</p>
+<p class="sig">From Al</p>
+</header>
+<button id="music" aria-pressed="false" aria-label="Play music" title="Play music"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 4.6 20 2v13.6a3.4 3.4 0 1 1-2-3.1V7.3l-7 1.6v9.7a3.4 3.4 0 1 1-2-3.1z"/></svg></button>
+<div id="stage"></div>
+<style>
+.dock{display:grid;position:relative;width:100%;max-width:640px;margin-inline:auto}
+.dock>*{grid-area:1/1}
+#panel{background:var(--pine);border-radius:16px;padding:10px 12px 12px;box-shadow:0 10px 0 #0003}
+#panel.away{visibility:hidden}
+.tray{display:flex;align-items:center;gap:4px;margin-bottom:4px}
+.tray span{font-size:14px;margin-right:auto}
+.tray button{width:44px;background:none;display:grid;place-items:center;padding:0}
+.tray svg{width:28px;height:28px}
+.tray button[aria-pressed=true]{background:var(--cream)}
+#undo{color:var(--cream)}#undo:disabled{opacity:.35;cursor:default}
+.code{font:14px/1.55 "JetBrains Mono",ui-monospace,monospace}
+.name{display:flex;align-items:center;white-space:pre}
+.name input{width:7.6em;font:inherit;font-size:16px;color:var(--gold);background:var(--pine2);border:0;border-radius:6px;padding:4px 6px;min-height:32px}
+.name input::placeholder,.run input::placeholder{color:#b9d3c6;opacity:1}
+.log{height:66px;overflow-y:auto;margin:4px 0;overflow-wrap:anywhere;scrollbar-width:thin}
+.log div{min-height:22px}
+.k{color:var(--pink)}.s{color:var(--gold)}.f{color:#9fe3bd}.c{color:#b9d3c6}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -12px 8px;padding:2px 12px}
+.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;background:var(--pine2);padding:0 12px;font:13px "JetBrains Mono",ui-monospace,monospace}
+.chips button:hover{background:#226a50}
+.run{display:flex;gap:8px}
+.run input{flex:1;font:16px "JetBrains Mono",ui-monospace,monospace;background:#072318;border:0;border-radius:10px;padding:0 12px;min-height:44px}
+.run button,.card .go,.post .go{background:var(--gold);color:var(--ink);font-weight:600;padding:0 18px}
+.card{background:var(--cream);color:var(--ink);border-radius:16px;padding:16px;display:grid;grid-template-columns:minmax(0,40%) minmax(0,1fr);gap:14px;align-items:center;box-shadow:0 10px 0 #0003;align-self:end;min-height:100%}
+.card .pic{background:var(--red);border-radius:12px;overflow:hidden;align-self:stretch;display:grid;place-items:center;min-height:150px}
+.card img{width:128%;max-width:none;display:block;margin-inline:-14%}
+.card h2{font:400 23px/1.1 Shrikhand,Georgia,serif;margin:0 0 6px;color:var(--red)}
+.card p{margin:0 0 12px;font-size:17px;line-height:1.4}
+.card div>button{margin:0 6px 6px 0}
+.card .go{padding:0 12px}.card .no{background:none;padding:0 10px;text-decoration:underline;text-underline-offset:3px}
+@media(max-height:700px) and (max-width:899px){.log{height:44px}header p{font-size:15px}.tray span{display:none}.tray{justify-content:center}}
+@media(min-width:900px),(min-width:640px) and (max-height:760px){
+main{grid-template:minmax(0,1fr) auto auto minmax(0,1fr)/clamp(290px,38vw,400px) minmax(0,1fr);gap:18px 20px;padding:24px clamp(16px,3vw,40px)}
+header{grid-area:2/1}header .sig{font-size:26px!important}.dock{grid-area:3/1}#stage{grid-area:1/2/5/3}
+header h1{font-size:clamp(38px,4.6vw,52px);padding:0}header p{font-size:17px;margin-top:12px}.log{height:112px}#music{top:24px;right:32px}}
+@media(min-width:640px) and (max-height:700px){.log{height:44px}header h1{font-size:38px}header p{font-size:16px;margin-top:8px}main{gap:12px 20px}}
+</style>
+<div class="dock">
+<section id="panel" aria-label="Code that runs the scene">
+<div class="tray"><span>Hang a</span><div id="tray" style="display:flex"></div><button id="undo" aria-label="Take the last ornament off" title="Take the last ornament off" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5 4 9l4 4M4 9h10a5 5 0 0 1 0 10H8"/></svg></button></div>
+<div class="code name"><span class="k">const</span> friend = <span class="s">"</span><input id="friend" maxlength="18" autocomplete="off" spellcheck="false" placeholder="your name" aria-label="Your name"><span class="s">"</span></div>
+<div class="code log" id="log" role="log" tabindex="0" aria-label="Program output"></div>
+<div class="chips" id="chips"></div>
+<form class="run" id="run"><input id="cmd" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="tree.grow(1.4)" aria-label="Type a command"><button>Run</button></form>
+</section>
+<section class="card" id="card" hidden aria-live="polite"><div class="pic"><img id="cpic" alt=""></div><div><h2 id="cname"></h2><p id="cwish"></p><button class="go" id="adopt"></button><button class="no" id="later">Keep playing</button></div></section>
 </div>
-<div class="dd" id="dd-apple" hidden role="menu">
-  <button type="button" data-do="about">About This Site</button>
-  <button type="button" data-do="settings">System Settings…</button>
-  <hr>
-  <button type="button" data-do="reveal">Restart <span class="k">replay the diffusion</span></button>
-  <button type="button" data-do="sleep">Sleep</button>
-</div>
-<div class="dd" id="dd-file" hidden role="menu">
-  <button type="button" data-do="open:notes">New Note <span class="k">⌘N</span></button>
-  <button type="button" data-do="open:papers">Open Papers</button>
-  <button type="button" data-do="open:finder">Open Finder</button>
-  <a href="assets/Alireza_Kheirandish_CV.pdf" target="_blank" rel="noopener">Download CV <span class="k">PDF</span></a>
-  <hr>
-  <button type="button" data-do="close">Close Window <span class="k">⌘W</span></button>
-</div>
-<div class="dd" id="dd-edit" hidden role="menu">
-  <button type="button" data-do="copyemail">Copy Email Address</button>
-  <button type="button" data-do="copybib">Copy BibTeX (KLIP)</button>
-  <hr>
-  <button type="button" data-do="open:mail">Write to Al…</button>
-</div>
-<div class="dd" id="dd-view" hidden role="menu">
-  <button type="button" data-do="theme">Toggle Appearance <span class="k">light / dark</span></button>
-  <button type="button" data-do="motion">Reduce Motion <span class="k" id="motionmark"></span></button>
-  <hr>
-  <button type="button" data-do="wall:cat">Wallpaper: Cat</button>
-  <button type="button" data-do="wall:aurora">Wallpaper: Aurora</button>
-  <button type="button" data-do="wall:gauss">Wallpaper: Gaussian noise</button>
-  <button type="button" data-do="wall:graphite">Wallpaper: Graphite</button>
-</div>
-<div class="dd" id="dd-window" hidden role="menu">
-  <button type="button" data-do="min">Minimize <span class="k">⌘M</span></button>
-  <button type="button" data-do="zoom">Zoom</button>
-  <button type="button" data-do="front">Bring All to Front</button>
-  <hr>
-  <div id="winlist"></div>
-</div>
-<div class="dd" id="dd-help" hidden role="menu">
-  <button type="button" data-do="helpterm">Site Help <span class="k">Terminal</span></button>
-  <button type="button" data-do="open:messages">Ask Al a Question</button>
-  <hr>
-  <a href="https://arxiv.org/abs/2605.31596" target="_blank" rel="noopener">KLIP on arXiv</a>
-  <a href="https://github.com/KheirAli/kheirali.github.io" target="_blank" rel="noopener">Source on GitHub</a>
-</div>
-<div id="sleep" hidden>Click anywhere to wake</div>
+</main>
+<style>
+#tip{position:fixed;left:0;top:0;background:var(--cream);color:var(--ink);font-weight:600;font-size:15px;padding:6px 12px;border-radius:99px;pointer-events:none;white-space:nowrap}
+#tip::after{content:"";position:absolute;left:50%;bottom:-5px;width:12px;height:12px;background:inherit;transform:translateX(-50%) rotate(45deg)}
+.post{position:fixed;inset:0;background:#3a0911ee;display:grid;place-items:center;padding:16px;overflow:auto}
+.post>div{display:grid;justify-items:center;gap:12px;max-width:520px;text-align:center}
+.post img{max-width:100%;max-height:calc(100vh - 170px);border-radius:10px;display:block}
+.post p{margin:0}
+.row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.post .back{background:none;padding:0 14px;text-decoration:underline;text-underline-offset:3px}
+#nogl{position:fixed;inset:auto 16px 45% 16px;text-align:center}
+</style>
+<div id="tip" hidden>Tap a gift</div>
+<div class="post" id="post" role="dialog" aria-modal="true" aria-label="Your postcard" hidden><div><img id="ppic" alt=""><p>This one is yours to keep.</p><div class="row"><button class="go" id="psave">Save postcard</button><button class="back" id="pclose">Back to the tree</button></div></div></div>
+<p id="nogl" hidden>This browser can't draw the 3D tree. Try opening the link in Chrome or Safari.</p>
 
-<div id="desk">
-  <a class="dfile" href="https://arxiv.org/abs/2605.31596" rel="noopener"><span class="ic"><i></i><i></i><i></i><span>PDF</span></span><b>KLIP_CVPR26.pdf</b></a>
-  <a class="dfile" href="assets/Alireza_Kheirandish_CV.pdf" target="_blank" rel="noopener"><span class="ic"><i></i><i></i><i></i><span>PDF</span></span><b>CV.pdf</b></a>
-</div>
-
-<!-- ===== Finder ===== -->
-<section class="win split" id="w-finder" data-app="finder" data-title="Finder" hidden aria-label="Finder">
-  <div class="titlebar"><div class="lights"><button type="button" class="c" data-act="close"><span>Close</span></button><button type="button" class="m" data-act="min"><span>Minimize</span></button><button type="button" class="z" data-act="max"><span>Zoom</span></button></div><span id="findertitle">Desktop</span></div>
-  <div class="body">
-    <nav class="side" aria-label="Folders">
-      <div class="grp">Favorites</div>
-      <button type="button" class="item on" data-folder="desktop"><b>Desktop</b></button>
-      <button type="button" class="item" data-folder="documents"><b>Documents</b></button>
-      <button type="button" class="item" data-folder="papers"><b>Papers</b></button>
-      <button type="button" class="item" data-folder="photos"><b>Photos</b></button>
-      <button type="button" class="item" data-folder="projects"><b>Projects</b></button>
-      <button type="button" class="item" data-folder="apps"><b>Applications</b></button>
-      <div class="grp">Locations</div>
-      <button type="button" class="item" data-folder="gatech"><b>gatech.edu</b></button>
-    </nav>
-    <div class="main">
-      <button type="button" class="back" data-back>‹ Folders</button>
-      <div class="fpath" id="fpath">al › Desktop</div>
-      <div class="fgrid" id="fgrid"></div>
-    </div>
-  </div>
-</section>
-
-<!-- ===== Safari ===== -->
-<section class="win" id="w-safari" data-app="safari" data-title="Safari" hidden aria-label="Safari">
-  <div class="titlebar"><div class="lights"><button type="button" class="c" data-act="close"><span>Close</span></button><button type="button" class="m" data-act="min"><span>Minimize</span></button><button type="button" class="z" data-act="max"><span>Zoom</span></button></div>Start Page</div>
-  <div class="body">
-    <div class="main saf">
-      <div class="url">Search or enter website name</div>
-      <h2>Favorites</h2>
-      <div class="fav">
-        <a href="https://www.ece.gatech.edu/" rel="noopener"><i style="background:#b3a369">GT</i>Georgia Tech ECE</a>
-        <a href="https://sarafridov.github.io/" rel="noopener"><i style="background:#2f6fe4">VL</i>VOILA Lab</a>
-        <a href="https://arxiv.org/abs/2605.31596" rel="noopener"><i style="background:#b31b1b">ar</i>KLIP on arXiv</a>
-        <a href="https://cvpr.thecvf.com/virtual/2026/poster/37660" rel="noopener"><i style="background:#1a1a2e">CV</i>KLIP at CVPR 2026</a>
-        <a href="https://scholar.google.com/citations?user=-9IKjn8AAAAJ&amp;hl=en" rel="noopener"><i style="background:#4285f4">GS</i>Google Scholar</a>
-        <a href="https://github.com/KheirAli" rel="noopener"><i style="background:#24292f">GH</i>GitHub</a>
-        <a href="https://www.linkedin.com/in/alireza-kheirandish-b66461175/" rel="noopener"><i style="background:#0a66c2">in</i>LinkedIn</a>
-        <a href="https://www.suta.org/" rel="noopener"><i style="background:#0f4c81">SU</i>SUTA</a>
-        <a href="https://www.youtube.com/@alirezakheirandish7978" rel="noopener"><i style="background:#ff0000">YT</i>YouTube</a>
-      </div>
-      <h2>Reading list</h2>
-      <div class="fav">
-        <a href="https://arxiv.org/abs/2610.31538" rel="noopener"><i style="background:#b31b1b">ar</i>LACToS</a>
-        <a href="https://arxiv.org/abs/2610.33194" rel="noopener"><i style="background:#b31b1b">ar</i>SORD</a>
-        <a href="https://github.com/voilalab/KLIP" rel="noopener"><i style="background:#24292f">GH</i>KLIP code</a>
-        <a href="https://openaccess.thecvf.com/content/CVPR2026/supplemental/Kheirandish_KLIP_Localized_Distribution_CVPR_2026_supplemental.pdf" rel="noopener"><i style="background:#555">S</i>KLIP supplement</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ===== Messages ===== -->
-<section class="win" id="w-messages" data-app="messages" data-title="Messages" hidden aria-label="Messages">
-  <div class="titlebar"><div class="lights"><button type="button" class="c" data-act="close"><span>Close</span></button><button type="button" class="m" data-act="min"><span>Minimize</span></button><button type="button" class="z" data-act="max"><span>Zoom</span></button></div>Al</div>
-  <div class="body">
-    <div class="msgs">
-      <div class="thread" id="thread">
-        <div class="day">Today</div>
-        <div class="bub al">Hey! Pick a question below and I'll answer. For anything else, email me.</div>
-      </div>
-      <div class="chips" id="chips"></div>
-    </div>
-  </div>
-</section>
-
-<!-- ===== Photos ===== -->
-<section class="win" id="w-photos" data-app="photos" data-title="Photos" hidden aria-label="Photos">
-  <div class="titlebar"><div class="lights"><button type="button" class="c" data-act="close"><span>Close</span></button><button type="button" class="m" data-act="min"><span>Minimize</span></button><button type="button" class="z" data-act="max"><span>Zoom</span></button></div>Photos</div>
-  <div class="body">
-    <div class="main ph">
-      <h2>Library</h2>
-      <p class="sub" id="phsub"></p>
-      <div class="pgrid" id="pgrid"></div>
-    </div>
-  </div>
-</section>
-<div class="lb" id="lb" hidden role="dialog" aria-label="Photo viewer">
-  <button type="button" class="x" id="lbx" aria-label="Close">×</button>
-  <button type="button" class="pv" id="lbp" aria-label="Previous">‹</button>
-  <figure><img id="lbimg" alt=""><figcaption id="lbcap"></figcaption></figure>
-  <button type="button" class="nx" id="lbn" aria-label="Next">›</button>
-</div>
-
-<!-- ===== Notes ===== -->
-<section class="win split" id="w-notes" data-app="notes" data-title="Notes" hidden aria-label="Notes">
-  <div class="titlebar"><div class="lights"><button type="button" class="c" data-act="close"><span>Close</span></button><button type="button" class="m" data-act="min"><span>Minimize</span></button><button type="button" class="z" data-act="max"><span>Zoom</span></button></div>Notes</div>
-  <div class="body">
-    <nav class="side" aria-label="Notes list">
-      <div class="search">⌕ Search</div>
-      <div class="grp">Pinned</div>
-      <button type="button" class="item on" data-note="hi"><b>Hi, I'm Alireza!</b><small><time>just now</time>Welcome to my corner of the internet.</small></button>
-      <div class="grp">Research</div>
-      <button type="button" class="item" data-note="klip"><b>KLIP</b><small><time>6/1/26</time>Where do the measurements disagree with the prior?</small></button>
-      <button type="button" class="item" data-note="sord"><b>SORD</b><small><time>10/26</time>Removing structured corruption without paired data</small></button>
-      <button type="button" class="item" data-note="lactos"><b>LACToS</b><small><time>10/26</time>Typicality, one superpixel at a time</small></button>
-      <button type="button" class="item" data-note="earlier"><b>Earlier work</b><small><time>2023–25</time>Symbolic RL, emotion detection, graph signals</small></button>
-      <div class="grp">Personal</div>
-      <button type="button" class="item" data-note="now"><b>Now</b><small><time>10/28/26</time>What I'm up to this semester</small></button>
-      <button type="button" class="item" data-note="teaching"><b>On teaching</b><small><time>9/26</time>Six TA-ships and what they taught me</small></button>
-    </nav>
-    <div class="main">
-      <button type="button" class="back" data-back>‹ Notes</button>
-      <article class="panel" id="note-hi">
-        <div class="stamp">just now</div>
-        <h1>Hi, I'm Alireza!</h1>
-        <p>Welcome to my personal website. This is where I keep notes on my research, a list of my papers, and a few things I find interesting.</p>
-        <p>I'm a Ph.D. student in Electrical and Computer Engineering at <a href="https://www.ece.gatech.edu/" rel="noopener">Georgia Tech</a>, advised by <a href="https://sarafridov.github.io/" rel="noopener">Sara Fridovich-Keil</a> in the VOILA Lab. I work on diffusion models for inverse problems. The question I keep coming back to is what happens when the prior and the data disagree: how to detect that disagreement from partial measurements, localize it in space, and restore the signal anyway.</p>
-        <p>My first paper on this, <a href="https://arxiv.org/abs/2605.31596" rel="noopener">KLIP</a>, appeared at CVPR 2026 and was also my M.S. thesis. Since then I've put out two preprints: <a href="https://arxiv.org/abs/2610.33194" rel="noopener">SORD</a>, on removing structured corruption with diffusion models, and <a href="https://arxiv.org/abs/2610.31538" rel="noopener">LACToS</a>, on superpixel-level anomaly detection with Jihoon Hong and Rohan Sanda.</p>
-        <p>Before inverse problems I spent time on LLM-augmented symbolic reinforcement learning at the SENTINEL Lab, co-developed EmoRationale for SemEval 2025 with the GT-NLP group, and did my undergraduate research on graph-signal denoising at Sharif University of Technology, where I finished my B.S. in Electrical Engineering ranked 6th of 176.</p>
-        <p>I grew up in Iran and moved to Atlanta for graduate school. I've TA'd six courses, from circuit analysis to computational imaging, and I'm on the boards of the Iranian Student Association at Georgia Tech and the Sharif alumni chapter in Atlanta.</p>
-        <p>Right now I'm focusing on vision-language models and how they can be brought into inverse problems and anomaly detection. If you work on VLMs or multimodal foundation models, or have an internship or collaboration in that space, I'd love to hear from you. For diffusion priors, OOD detection, or anything in computational imaging, same answer: my inbox is open: <code style="user-select:all">akheirandish3@gatech.edu</code>.</p>
-        <p class="tags"><a href="https://github.com/KheirAli" rel="noopener">GitHub</a><a href="https://scholar.google.com/citations?user=-9IKjn8AAAAJ&amp;hl=en" rel="noopener">Google Scholar</a><a href="https://www.linkedin.com/in/alireza-kheirandish-b66461175/" rel="noopener">LinkedIn</a><a href="assets/Alireza_Kheirandish_CV.pdf" target="_blank" rel="noopener">CV (PDF)</a></p>
-      </article>
-      <article class="panel" id="note-klip" hidden>
-        <div class="stamp">June 1, 2026</div>
-        <h1>KLIP: localizing distribution shift from measurements</h1>
-        <p>Diffusion models are strong priors for inverse problems, but a strong prior is also a confident one. When the object being imaged contains something the prior has never seen, a diffusion sampler will happily hallucinate something plausible in its place.</p>
-        <p>KLIP turns that failure into a signal. We compute a spatial KL divergence between the clean diffusion prior and the measurement-conditioned posterior. Where the measurements agree with the prior, the two distributions coincide and the divergence is near zero. Where they contradict each other, the divergence is large. The result is a per-pixel map of distribution shift that needs no calibration set, no labeled anomalies, and no model of the corruption.</p>
-        <h3>What I like about it</h3>
-        <ul>
-          <li>It is a byproduct of reconstruction, not a separate detector.</li>
-          <li>It works from partial measurements (deblurring, inpainting, super-resolution), not just clean images.</li>
-          <li>The same metric transfers across faces, medical scans, and X-ray security images.</li>
-        </ul>
-        <p><a href="https://arxiv.org/abs/2605.31596" rel="noopener">arXiv</a> · <a href="https://openaccess.thecvf.com/content/CVPR2026/html/Kheirandish_KLIP_Localized_Distribution_Shift_Detection_via_KL-Divergence_with_Diffusion_Priors_CVPR_2026_paper.html" rel="noopener">CVPR 2026 open access</a>. With Jihoon Hong and Sara Fridovich-Keil.</p>
-      </article>
-      <article class="panel" id="note-sord" hidden>
-        <div class="stamp">2026</div>
-        <h1>SORD: support-guided OOD removal with diffusion</h1>
-        <p>Structured corruption, such as a watermark, an occluding object, or a burst of interference in audio, is hard to remove because you usually need either paired data or a model of the corruption. SORD uses neither.</p>
-        <p>The observation is that the support of the clean signal is informative even when the corruption is not. We use the available measurements to guide diffusion restoration past the corrupted region, letting the prior fill in what the measurements can't say, and nothing more. It works on images and on audio.</p>
-        <p>With Sara Fridovich-Keil. <a href="https://arxiv.org/abs/2610.33194" rel="noopener">arXiv:2610.33194</a> · <a href="https://github.com/voilalab/SORD" rel="noopener">code</a>.</p>
-      </article>
-      <article class="panel" id="note-lactos" hidden>
-        <div class="stamp">October 2026</div>
-        <h1>LACToS: conditional typicality of superpixels</h1>
-        <p>Pixel-level anomaly scores are noisy and image-level scores are blunt. LACToS sits in between: it scores superpixels by their conditional typicality under a diffusion prior, using an efficient statistical proxy so the whole thing runs at practical speed.</p>
-        <p>We evaluate robustness across medical imaging, faces, and X-ray security screening. Led by Jihoon Hong, with Rohan Sanda and Sara Fridovich-Keil. <a href="https://arxiv.org/abs/2610.31538" rel="noopener">arXiv</a>.</p>
-      </article>
-      <article class="panel" id="note-earlier" hidden>
-        <div class="stamp">2023–2025</div>
-        <h1>Earlier work</h1>
-        <h3>LLM-augmented symbolic RL (ICASSP 2025)</h3>
-        <p>At the SENTINEL Lab with Duo Xu and Faramarz Fekri, I built a framework that uses a language model to decompose tasks into landmark-based subtasks and to generate first-order logic rule templates, which are then refined with inductive logic programming. The appeal was getting interpretable policies out of a pipeline that still benefits from a big pretrained model.</p>
-        <h3>EmoRationale (SemEval 2025)</h3>
-        <p>With the GT-NLP group I co-developed a retrieval-augmented approach to multilingual emotion detection that produces evidence for its predictions, without task-specific fine-tuning.</p>
-        <h3>Graph empirical mode decomposition (Sharif, 2022–23)</h3>
-        <p>My undergraduate research in the DSP lab was on denoising graph signals with Graph EMD in the low-SNR regime. It was my first real exposure to the question that still drives my work: how much of a signal can you recover when the measurements are bad?</p>
-      </article>
-      <article class="panel" id="note-now" hidden>
-        <div class="stamp">October 28, 2026</div>
-        <h1>Now</h1>
-        <ul>
-          <li>Third year of the Ph.D. at Georgia Tech.</li>
-          <li>SORD and LACToS are on arXiv; both are under review.</li>
-          <li>Running the Sharif University alumni (SUTA) chapter in Atlanta: bringing together entrepreneurs in the city and pooling our resources to help students and small businesses.</li>
-        </ul>
-        <p>Edit this note whenever things change. A "Now" page is only useful if it's current.</p>
-      </article>
-      <article class="panel" id="note-teaching" hidden>
-        <div class="stamp">September 2026</div>
-        <h1>On teaching</h1>
-        <p>I've been a teaching assistant for six courses: Foundations of Computational Imaging and Circuit Analysis (ECE 2040) at Georgia Tech, and Probabilistic Graphical Models, Probability and Statistics, Artificial Intelligence and Biological Computation, and EEG Signal Processing at Sharif.</p>
-        <p>The thing that carried over from the probability courses to computational imaging is that students rarely get stuck on the math. They get stuck on what the symbols are standing in for. Most of my office hours are spent drawing pictures of distributions.</p>
-      </article>
-    </div>
-  </div>
-</section>
-
-<!-- ===== Papers (Finder) ===== -->
-<section class="win" id="w-papers" data-app="papers" data-title="Papers" hidden aria-label="Papers">
-  <div class="titlebar"><div class="lights"><button type="button" class="c" data-act="close"><span>Close</span></button><button type="button" class="m" data-act="min"><span>Minimize</span></button><button type="button" class="z" data-act="max"><span>Zoom</span></button></div>Papers</div>
-  <div class="body">
-    <div class="cols">
-      <div class="tblwrap">
-        <table class="tbl" id="pubtbl">
-          <thead><tr><th>Name</th><th>Venue</th><th>Kind</th><th>Year</th></tr></thead>
-          <tbody>
-            <tr data-i="0" class="on"><td><span class="fi"></span>KLIP: Localized Distribution Shift Detection via KL-Divergence with Diffusion Priors in Inverse Problems</td><td>CVPR</td><td>Conference</td><td>2026</td></tr>
-            <tr data-i="1"><td><span class="fi"></span>LACToS: Local Anomaly Detection via Conditional Typicality of Superpixels</td><td>arXiv</td><td>Preprint</td><td>2026</td></tr>
-            <tr data-i="2"><td><span class="fi"></span>SORD: Support-Guided OOD Removal with Diffusion</td><td>arXiv</td><td>Preprint</td><td>2026</td></tr>
-            <tr data-i="3"><td><span class="fi"></span>LLM-Augmented Symbolic RL with Landmark-Based Task Decomposition</td><td>ICASSP</td><td>Conference</td><td>2025</td></tr>
-            <tr data-i="4"><td><span class="fi"></span>GT-NLP at SemEval-2025 Task 11: EmoRationale</td><td>SemEval</td><td>Workshop</td><td>2025</td></tr>
-            <tr data-i="5"><td><span class="fi"></span>KLIP (M.S. thesis)</td><td>Georgia Tech</td><td>Thesis</td><td>2026</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <div class="preview" id="pubprev"></div>
-    </div>
-  </div>
-</section>
-
-<!-- ===== Terminal ===== -->
-<section class="win" id="w-terminal" data-app="terminal" data-title="Terminal" hidden aria-label="Terminal">
-  <div class="titlebar"><div class="lights"><button type="button" class="c" data-act="close"><span>Close</span></button><button type="button" class="m" data-act="min"><span>Minimize</span></button><button type="button" class="z" data-act="max"><span>Zoom</span></button></div>al@gatech — zsh</div>
-  <div class="body">
-    <div class="term" id="term">
-      <div class="out" id="termout"></div>
-      <div class="line"><span class="p">al@gatech</span>&nbsp;<span id="cwd">~</span>&nbsp;%&nbsp;<input id="termin" type="text" autocomplete="off" spellcheck="false" aria-label="Terminal command"></div>
-    </div>
-  </div>
-</section>
-
-<!-- ===== Reminders ===== -->
-<section class="win" id="w-reminders" data-app="reminders" data-title="Reminders" hidden aria-label="Reminders">
-  <div class="titlebar"><div class="lights"><button type="button" class="c" data-act="close"><span>Close</span></button><button type="button" class="m" data-act="min"><span>Minimize</span></button><button type="button" class="z" data-act="max"><span>Zoom</span></button></div>Reminders</div>
-  <div class="body">
-    <div class="main rem">
-      <h2>Research <span id="remcount">6</span></h2>
-      <label><input type="checkbox" id="r1" checked><span>Put SORD on arXiv<small>Done: arXiv:2610.33194</small></span></label>
-      <label><input type="checkbox" id="r7"><span>Exploring VLMs and world models<small>Reading and prototyping</small></span></label>
-      <label><input type="checkbox" id="r2"><span>Reply to Reviewer 2 on LACToS<small>They want the X-ray ablation</small></span></label>
-      <label><input type="checkbox" id="r4"><span>New idea: uncertainty and recursive self-improvement<small>Early-stage; sketch it out</small></span></label>
-      <label><input type="checkbox" id="r5"><span>ISA outreach meeting<small>Bring the fall event budget</small></span></label>
-      <label><input type="checkbox" id="r6" checked><span>Camera-ready for KLIP<small>Done</small></span></label>
-    </div>
-  </div>
-</section>
-
-<!-- ===== Mail ===== -->
-<section class="win" id="w-mail" data-app="mail" data-title="Mail" hidden aria-label="Mail">
-  <div class="titlebar"><div class="lights"><button type="button" class="c" data-act="close"><span>Close</span></button><button type="button" class="m" data-act="min"><span>Minimize</span></button><button type="button" class="z" data-act="max"><span>Zoom</span></button></div>New Message</div>
-  <div class="body">
-    <div class="main mail">
-      <div class="row"><b>To:</b><code id="mailto">akheirandish3@gatech.edu</code><button type="button" class="btn" id="copyMail">Copy</button></div>
-      <div class="row"><b>Subject:</b><span>Hello from your website</span></div>
-      <div class="msg">
-        <p>The fastest way to reach me is email. I read everything, and I'm especially happy to hear from students interested in diffusion models and inverse problems, and from anyone with an idea for extending my research or its theoretical perspective.</p>
-        <p>You can also find me here:</p>
-        <div class="links">
-          <a class="btn" href="https://scholar.google.com/citations?user=-9IKjn8AAAAJ&amp;hl=en" rel="noopener">Google Scholar</a>
-          <a class="btn" href="https://github.com/KheirAli" rel="noopener">GitHub</a>
-          <a class="btn" href="https://www.linkedin.com/in/alireza-kheirandish-b66461175/" rel="noopener">LinkedIn</a>
-          <a class="btn" href="https://www.youtube.com/@alirezakheirandish7978" rel="noopener">YouTube</a>
-        </div>
-        <p class="sig">Alireza Kheirandish<br>School of Electrical and Computer Engineering<br>Georgia Institute of Technology, Atlanta, GA</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ===== Diffusion ===== -->
-<section class="win" id="w-diffusion" data-app="diffusion" data-title="Diffusion" hidden aria-label="Diffusion">
-  <div class="titlebar"><div class="lights"><button type="button" class="c" data-act="close"><span>Close</span></button><button type="button" class="m" data-act="min"><span>Minimize</span></button><button type="button" class="z" data-act="max"><span>Zoom</span></button></div>Diffusion — toy reverse process</div>
-  <div class="body">
-    <div class="diffwrap">
-      <canvas id="diff" aria-label="Animated reverse diffusion: points start as Gaussian noise and anneal into a happy face; a set of frowny lips on the same face is drawn from a different distribution, never fully settles, and is highlighted."></canvas>
-      <div class="diffbar">
-        <button type="button" class="btn" id="restart">↻ Restart</button>
-        <span id="tstep">t = 1.00</span>
-        <label><input type="checkbox" id="hl" checked> highlight shift</label>
-        <span class="legend" style="margin-left:auto"><i style="background:#9be37a"></i>in-distribution (happy face, 770)<i style="background:#c77dff"></i>out-of-distribution (frowny lips, 130)</span>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ===== Settings ===== -->
-<section class="win" id="w-settings" data-app="settings" data-title="System Settings" hidden aria-label="System Settings">
-  <div class="titlebar"><div class="lights"><button type="button" class="c" data-act="close"><span>Close</span></button><button type="button" class="m" data-act="min"><span>Minimize</span></button><button type="button" class="z" data-act="max"><span>Zoom</span></button></div>System Settings</div>
-  <div class="body">
-    <div class="main set">
-      <div class="acct">
-        <div class="av"><img src="assets/profile.jpg" alt="Alireza Kheirandish" onerror="this.remove()">AK</div>
-        <div><b>Alireza Kheirandish</b><small>akheirandish3@gatech.edu<br>Ph.D. student · Georgia Institute of Technology</small></div>
-        <span class="chev">›</span>
-      </div>
-      <section>
-        <h2>Appearance</h2>
-        <div class="seg" role="group" aria-label="Appearance">
-          <button type="button" data-theme-choice="system" aria-pressed="true">Auto</button>
-          <button type="button" data-theme-choice="light" aria-pressed="false">Light</button>
-          <button type="button" data-theme-choice="dark" aria-pressed="false">Dark</button>
-        </div>
-      </section>
-      <section>
-        <h2>Wallpaper</h2>
-        <div class="walls" role="group" aria-label="Wallpaper">
-          <button type="button" data-wall="cat" aria-pressed="true" aria-label="Sketch" style="background:#f5f3ef"><span style="color:#1d1d1f;text-shadow:none">Cat</span></button>
-          <button type="button" data-wall="photo" aria-pressed="false" aria-label="Your photo" id="wallphoto" style="background:#555 center/cover no-repeat" hidden></button>
-          <button type="button" data-wall="aurora" aria-pressed="false" aria-label="Aurora" style="background:linear-gradient(135deg,#1e2a78,#7b3fa0,#e0608a)"></button>
-          <button type="button" data-wall="gauss" aria-pressed="false" aria-label="Gaussian noise" style="background:radial-gradient(circle at 40% 40%,#777,#222)"></button>
-          <button type="button" data-wall="graphite" aria-pressed="false" aria-label="Graphite" style="background:linear-gradient(160deg,#3a3d44,#15161a)"></button>
-        </div>
-        <div class="catnight">
-          <div class="row"><span>Cat at night</span>
-            <div class="seg" role="group" aria-label="Cat day or night">
-              <button type="button" data-catnight="auto" aria-pressed="true">Auto</button>
-              <button type="button" data-catnight="day" aria-pressed="false">Day</button>
-              <button type="button" data-catnight="night" aria-pressed="false">Night</button>
-            </div>
-          </div>
-          <div class="row"><label for="nightlvl">Night darkness</label><input type="range" id="nightlvl" min="30" max="100" value="85" aria-label="Night darkness"><span id="nightval">85%</span></div>
-          <p class="hint">Auto follows the Light/Dark appearance above. Night draws the cat and the message in white ink on dark paper.</p>
-        </div>
-      </section>
-      <section>
-        <h2>Accessibility</h2>
-        <label class="switch"><input type="checkbox" id="motion"> Reduce motion</label>
-      </section>
-      <section>
-        <h2>About this Mac</h2>
-        <dl class="about">
-          <dt>Name</dt><dd>Alireza Kheirandish</dd>
-          <dt>Chip</dt><dd>Reverse diffusion, 1000 steps</dd>
-          <dt>Memory</dt><dd>GPA 4.0 / 4.0</dd>
-          <dt>Startup disk</dt><dd>Georgia Tech, ECE</dd>
-          <dt>Serial</dt><dd><a href="https://scholar.google.com/citations?user=-9IKjn8AAAAJ&amp;hl=en" rel="noopener">-9IKjn8AAAAJ</a></dd>
-        </dl>
-      </section>
-    </div>
-  </div>
-</section>
-
-<nav id="dock" aria-label="Dock">
-  <button type="button" class="dk" data-open="finder"><span class="tip">Finder</span>
-    <svg viewBox="0 0 64 64"><defs><linearGradient id="fg1" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#5fb4ff"/><stop offset="1" stop-color="#1e6fe0"/></linearGradient></defs><rect width="64" height="64" rx="14" fill="url(#fg1)"/><path d="M12 24a3 3 0 0 1 3-3h12l5 5h17a3 3 0 0 1 3 3v17a3 3 0 0 1-3 3H15a3 3 0 0 1-3-3z" fill="#fff" opacity=".95"/><path d="M12 32h40v14a3 3 0 0 1-3 3H15a3 3 0 0 1-3-3z" fill="#dbeeff"/></svg></button>
-  <button type="button" class="dk" data-open="safari"><span class="tip">Safari</span>
-    <svg viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#eef3fa"/><circle cx="32" cy="32" r="22" fill="#2f8be8"/><circle cx="32" cy="32" r="19" fill="none" stroke="#fff" stroke-width="1.2" stroke-dasharray="1 4"/><path d="M44 20L35 35l-15 9 9-15z" fill="#fff"/><path d="M44 20L35 35l-6-6z" fill="#ff3b30"/></svg></button>
-  <button type="button" class="dk" data-open="mail"><span class="tip">Mail</span>
-    <svg viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#2f78d8"/><rect x="11" y="18" width="42" height="28" rx="5" fill="#fff"/><path d="M11 23l21 14 21-14" fill="none" stroke="#2f78d8" stroke-width="3"/></svg></button>
-  <button type="button" class="dk" data-open="messages"><span class="tip">Messages</span>
-    <svg viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#34c759"/><path d="M32 14c-11.6 0-21 7.6-21 17 0 5.3 3 10 7.7 13.1L17 52l9.3-4.6c1.8.4 3.7.6 5.7.6 11.6 0 21-7.6 21-17S43.6 14 32 14z" fill="#fff"/></svg></button>
-  <button type="button" class="dk" data-open="notes"><span class="tip">Notes</span>
-    <svg viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#f6f5f0"/><rect width="64" height="17" rx="14" fill="#f5c541"/><rect y="12" width="64" height="5" fill="#f5c541"/><g stroke="#cfcdc6" stroke-width="2.4" stroke-linecap="round"><path d="M14 30h36M14 39h36M14 48h24"/></g></svg></button>
-  <button type="button" class="dk" data-open="papers"><span class="tip">Papers</span>
-    <svg viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#2f78d8"/><path d="M10 20a3 3 0 0 1 3-3h13l5 5h20a3 3 0 0 1 3 3v22a3 3 0 0 1-3 3H13a3 3 0 0 1-3-3z" fill="#8fc1ff"/><path d="M10 28h44v19a3 3 0 0 1-3 3H13a3 3 0 0 1-3-3z" fill="#bcdcff"/></svg></button>
-  <button type="button" class="dk" data-open="terminal"><span class="tip">Terminal</span>
-    <svg viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#1b1b1f"/><rect x="2" y="2" width="60" height="60" rx="12" fill="none" stroke="#3a3a40"/><path d="M16 22l12 10-12 10" fill="none" stroke="#9fe88a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M31 44h17" stroke="#e6e6e6" stroke-width="4" stroke-linecap="round"/></svg></button>
-  <button type="button" class="dk" data-open="reminders"><span class="tip">Reminders</span>
-    <svg viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#f6f5f0"/><circle cx="18" cy="22" r="5" fill="#ff7a45"/><circle cx="18" cy="34" r="5" fill="#2f78d8"/><circle cx="18" cy="46" r="5" fill="#34c759"/><g stroke="#cfcdc6" stroke-width="3" stroke-linecap="round"><path d="M28 22h22M28 34h22M28 46h14"/></g></svg></button>
-  <span class="dk sep" aria-hidden="true"></span>
-  <button type="button" class="dk" data-open="photos"><span class="tip">Photos</span>
-    <svg viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#fff"/><rect x="12" y="12" width="19" height="19" rx="4" fill="#ff8a5b"/><rect x="33" y="12" width="19" height="19" rx="4" fill="#ffd166"/><rect x="12" y="33" width="19" height="19" rx="4" fill="#5bc0eb"/><rect x="33" y="33" width="19" height="19" rx="4" fill="#9b5de5"/></svg></button>
-  <button type="button" class="dk" data-open="diffusion"><span class="tip">Diffusion</span>
-    <svg viewBox="0 0 64 64"><defs><linearGradient id="dg" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#3b2a86"/><stop offset="1" stop-color="#d1468a"/></linearGradient></defs><rect width="64" height="64" rx="14" fill="url(#dg)"/><g fill="#fff" opacity=".9"><circle cx="18" cy="40" r="2.2"/><circle cx="24" cy="31" r="2.2"/><circle cx="31" cy="25" r="2.2"/><circle cx="39" cy="24" r="2.2"/><circle cx="46" cy="29" r="2.2"/><circle cx="21" cy="46" r="1.6"/><circle cx="28" cy="38" r="1.6"/><circle cx="35" cy="32" r="1.6"/><circle cx="42" cy="34" r="1.6"/><circle cx="48" cy="40" r="1.6"/></g><circle cx="46" cy="16" r="4" fill="#ffd479"/></svg></button>
-  <button type="button" class="dk" data-open="settings"><span class="tip">System Settings</span>
-    <svg viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#6e6e73"/><circle cx="32" cy="32" r="15" fill="none" stroke="#e5e5ea" stroke-width="7" stroke-dasharray="6 5.2"/><circle cx="32" cy="32" r="7" fill="#e5e5ea"/></svg></button>
-</nav>
-
-<div id="toast" class="toast" hidden role="status"></div>
-
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
-(function () {
-  // If anything in this script fails in an older browser, say so on screen instead of silently doing nothing.
-  window.addEventListener('error', function (e) { var t = document.getElementById('toast'); if (t) { t.hidden = false; t.textContent = 'Page script error: ' + (e.message || 'unknown') + (e.lineno ? ' (line ' + e.lineno + ')' : ''); } });
-  var root = document.documentElement;
-  var $ = function (s, c) { return (c || document).querySelector(s); };
-  var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
-  var isMobile = function () { return window.matchMedia('(max-width: 720px)').matches; };
-  var prefs = {};
-  try { prefs = JSON.parse(localStorage.getItem('aldesk') || '{}'); } catch (e) {}
-  function save() { try { localStorage.setItem('aldesk', JSON.stringify(prefs)); } catch (e) {} }
-  function toast(msg) { var t = $('#toast'); t.textContent = msg; t.hidden = false; clearTimeout(toast.h); toast.h = setTimeout(function () { t.hidden = true; }, 1600); }
-  function isDark() {
-    var th = root.getAttribute('data-theme');
-    if (th) return th === 'dark';
-    return !window.matchMedia('(prefers-color-scheme: light)').matches;
-  }
+{
+const $=i=>document.getElementById(i), T=window.THREE, still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const KEY='al-christmas-2026';
+let st={name:'',mine:[],opened:[],adopted:null};
+try{Object.assign(st,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
 
-  /* ---------- clock ---------- */
-  function tick() {
-    var d = new Date();
-    var days = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'], mons = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-    var h = d.getHours(), m = d.getMinutes(), ap = h >= 12 ? 'PM' : 'AM'; h = h % 12 || 12;
-    $('#clock').textContent = days[d.getDay()] + ' ' + mons[d.getMonth()] + ' ' + d.getDate() + '  ' + h + ':' + (m < 10 ? '0' : '') + m + ' ' + ap;
-  }
-  tick(); setInterval(tick, 10000);
+/* ---------- name: from the link (#sara) or typed ---------- */
+const setName=n=>{st.name=n.trim().slice(0,18);$('who').textContent=st.name?', '+st.name:'';save()};
+const fromLink=()=>{const h=location.hash.slice(1);if(/^[A-Za-z][A-Za-z0-9-]{0,17}$/.test(h)){const n=h.split('-').filter(Boolean).map(w=>w[0].toUpperCase()+w.slice(1)).join(' ');$('friend').value=n;setName(n)}};
+$('friend').value=st.name;setName(st.name);fromLink();addEventListener('hashchange',fromLink);
+$('friend').addEventListener('input',e=>setName(e.target.value));
 
-  /* ---------- theme ---------- */
-  function applyTheme(choice) {
-    if (choice === 'system') root.removeAttribute('data-theme'); else root.setAttribute('data-theme', choice);
-    $$('[data-theme-choice]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.themeChoice === choice)); });
-    prefs.theme = choice; save(); drawWall(); drawDiff(diffT);
-  }
-  $$('[data-theme-choice]').forEach(function (b) { b.addEventListener('click', function () { applyTheme(b.dataset.themeChoice); }); });
-  $('#themeBtn').addEventListener('click', function () { applyTheme(isDark() ? 'light' : 'dark'); });
-  if (prefs.theme) { try { applyTheme(prefs.theme); } catch (e) {} }
-  (function () { var mq = window.matchMedia('(prefers-color-scheme: light)'), fn = function () { drawWall(); drawDiff(diffT); }; if (mq.addEventListener) mq.addEventListener('change', fn); else if (mq.addListener) mq.addListener(fn); })();
+/* ---------- the six in the boxes ---------- */
+const PETS=[
+ {n:'Pip',k:'penguin',w:'May your year have more sliding than waddling.'},
+ {n:'Button',k:'snowman',w:'May somebody always lend you a scarf.'},
+ {n:'Maple',k:'fawn',w:'May you always find your way home, even in the snow.'},
+ {n:'Crumb',k:'gingerbread kid',w:'May your cookies be warm and your to-do list short.'},
+ {n:'Mochi',k:'bear cub',w:'May you sleep in, guilt-free, at least once this week.'},
+ {n:'Marshmallow',k:'bunny',w:'May there always be room for you in the hot chocolate.'}];
 
-  /* ---------- wallpaper ---------- */
-  // Wallpapers are painted into an offscreen "scene" and revealed through a reverse-diffusion animation:
-  // the screen starts as Gaussian noise and denoises into the scene. To add your own photo, put it at
-  // assets/wallpaper.jpg; a "Your photo" tile then appears in System Settings.
-  var WALLPAPER = 'assets/wallpaper.jpg';
-  var MESSAGE = ['I’d love to connect!', 'Feel free to send me an email:', 'akheirandish3@gatech.edu'];
-  var CAT_IMG = 'assets/cat.png'; // transparent PNG of the cat drawing
-  var wall = $('#wall'), wctx = wall.getContext('2d'), wallName = prefs.wall || 'cat', wallImg = new Image();
-  var scene = document.createElement('canvas'), nz = document.createElement('canvas'), revealK = 0, revealRaf = null;
-  wallImg.addEventListener('load', function () {
-    $('#wallphoto').hidden = false; $('#wallphoto').style.backgroundImage = 'url("' + WALLPAPER + '")';
-    if (wallName === 'photo') drawWall();
-  });
-  wallImg.src = WALLPAPER;
-  var catImg = new Image(), catInv = document.createElement('canvas');
-  catImg.addEventListener('load', function () {
-    // Build a white-ink copy for night mode (pixel inversion keeps the transparency).
-    try {
-      catInv.width = catImg.naturalWidth; catInv.height = catImg.naturalHeight;
-      var ic = catInv.getContext('2d'); ic.drawImage(catImg, 0, 0);
-      ic.globalCompositeOperation = 'source-in'; ic.fillStyle = '#f3f0e8'; ic.fillRect(0, 0, catInv.width, catInv.height);
-      ic.globalCompositeOperation = 'source-over'; catInv.ok = true;
-    } catch (e) { catInv.ok = false; }
-    drawWall();
-  });
-  catImg.src = CAT_IMG;
-  var catNight = prefs.catNight || 'auto', nightLevel = typeof prefs.nightLevel === 'number' ? prefs.nightLevel : 85;
-  function catIsNight() { return catNight === 'night' || (catNight === 'auto' && isDark()); }
-  function mixHex(a, b, t) { var pa = [parseInt(a.slice(1, 3), 16), parseInt(a.slice(3, 5), 16), parseInt(a.slice(5, 7), 16)], pb = [parseInt(b.slice(1, 3), 16), parseInt(b.slice(3, 5), 16), parseInt(b.slice(5, 7), 16)]; return 'rgb(' + pa.map(function (v, i) { return Math.round(v + (pb[i] - v) * t); }).join(',') + ')'; }
-  $$('[data-catnight]').forEach(function (b) {
-    b.setAttribute('aria-pressed', String(b.dataset.catnight === catNight));
-    b.addEventListener('click', function () { catNight = b.dataset.catnight; prefs.catNight = catNight; save(); $$('[data-catnight]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); }); drawWall(); });
-  });
-  $('#nightlvl').value = nightLevel; $('#nightval').textContent = nightLevel + '%';
-  $('#nightlvl').addEventListener('input', function () { nightLevel = +this.value; $('#nightval').textContent = nightLevel + '%'; prefs.nightLevel = nightLevel; save(); drawWall(); });
-  function paintScene(c, W, H, dark) {
-    var g, name = wallName;
-    if (name === 'photo' && !(wallImg.complete && wallImg.naturalWidth)) name = 'cat';
-    if (name === 'photo') {
-      var sc = Math.max(W / wallImg.naturalWidth, H / wallImg.naturalHeight), iw = wallImg.naturalWidth * sc, ih = wallImg.naturalHeight * sc;
-      c.drawImage(wallImg, (W - iw) / 2, (H - ih) / 2, iw, ih); return;
-    }
-    if (name === 'graphite') {
-      g = c.createLinearGradient(0, 0, W, H); g.addColorStop(0, dark ? '#3a3d44' : '#dfe3ea'); g.addColorStop(1, dark ? '#101115' : '#9aa3b2');
-      c.fillStyle = g; c.fillRect(0, 0, W, H); return;
-    }
-    if (name === 'gauss') {
-      c.fillStyle = dark ? '#1c1c1f' : '#d8d8dc'; c.fillRect(0, 0, W, H);
-      var img = c.createImageData(W, H), d = img.data;
-      for (var i = 0; i < d.length; i += 4) { var val = (dark ? 70 : 190) + gauss() * 22; d[i] = d[i + 1] = d[i + 2] = val; d[i + 3] = 255; }
-      c.putImageData(img, 0, 0);
-      var rg = c.createRadialGradient(W * .5, H * .45, 0, W * .5, H * .45, Math.max(W, H) * .7);
-      rg.addColorStop(0, 'rgba(0,0,0,0)'); rg.addColorStop(1, dark ? 'rgba(0,0,0,.75)' : 'rgba(255,255,255,.5)');
-      c.fillStyle = rg; c.fillRect(0, 0, W, H); return;
-    }
-    if (name === 'cat') { paintSketchBg(c, W, H, dark); paintCat(c, W, H, dark); return; }
-    // aurora
-    g = c.createLinearGradient(0, 0, W, H);
-    if (dark) { g.addColorStop(0, '#141a4a'); g.addColorStop(.55, '#4a2a7a'); g.addColorStop(1, '#8a3860'); }
-    else { g.addColorStop(0, '#9fb8ff'); g.addColorStop(.55, '#d9b8f5'); g.addColorStop(1, '#ffc9d6'); }
-    c.fillStyle = g; c.fillRect(0, 0, W, H);
-    [[.2, .25, .5, dark ? 'rgba(80,140,255,.35)' : 'rgba(255,255,255,.45)'], [.75, .7, .6, dark ? 'rgba(240,110,160,.35)' : 'rgba(255,170,120,.35)'], [.6, .2, .4, dark ? 'rgba(150,90,255,.3)' : 'rgba(170,140,255,.35)']].forEach(function (b) {
-      var r = c.createRadialGradient(W * b[0], H * b[1], 0, W * b[0], H * b[1], Math.max(W, H) * b[2]);
-      r.addColorStop(0, b[3]); r.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = r; c.fillRect(0, 0, W, H);
-    });
-  }
-  // ---- sketch wallpaper: abstract ink-and-paper background + a loose ink-line cat ----
-  function rnd(a, b) { return a + Math.random() * (b - a); }
-  function inkPath(c, pts, w, passes, jit, alpha) {
-    for (var q = 0; q < passes; q++) {
-      c.lineWidth = w * rnd(.7, 1.25); c.globalAlpha = (alpha || .85) * rnd(.6, 1);
-      c.beginPath();
-      var p0 = pts[0]; c.moveTo(p0[0] + rnd(-jit, jit), p0[1] + rnd(-jit, jit));
-      for (var i = 1; i < pts.length - 1; i++) {
-        var a1 = pts[i], a2 = pts[i + 1], mx = (a1[0] + a2[0]) / 2 + rnd(-jit, jit), my = (a1[1] + a2[1]) / 2 + rnd(-jit, jit);
-        c.quadraticCurveTo(a1[0] + rnd(-jit, jit), a1[1] + rnd(-jit, jit), mx, my);
-      }
-      var pl = pts[pts.length - 1]; c.lineTo(pl[0] + rnd(-jit, jit), pl[1] + rnd(-jit, jit));
-      c.stroke();
-    }
-    c.globalAlpha = 1;
-  }
-  function ellipsePts(cx, cy, rx, ry, rot, a0, a1, n, wobble) {
-    var pts = [], cs = Math.cos(rot), sn = Math.sin(rot);
-    for (var i = 0; i <= n; i++) { var a = a0 + (a1 - a0) * i / n, k = 1 + rnd(-wobble, wobble), px = rx * k * Math.cos(a), py = ry * k * Math.sin(a); pts.push([cx + px * cs - py * sn, cy + px * sn + py * cs]); }
-    return pts;
-  }
-  function paintSketchBg(c, W, H, dark) {
-    // plain paper: one flat tone with a very soft vignette
-    var night = catIsNight(), t = nightLevel / 100;
-    c.fillStyle = night ? mixHex('#f5f3ef', '#141417', .55 + .45 * t) : '#f5f3ef'; c.fillRect(0, 0, W, H);
-    var v = c.createRadialGradient(W * .45, H * .4, Math.min(W, H) * .2, W * .5, H * .5, Math.max(W, H) * .85);
-    v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, night ? 'rgba(0,0,0,' + (.25 + .35 * t) + ')' : 'rgba(0,0,0,.07)');
-    c.fillStyle = v; c.fillRect(0, 0, W, H);
-  }
-  function paintCat(c, W, H, dark) {
-    var night = catIsNight(), ink = night ? '#f3f0e8' : '#1e1c1a';
-    var ch = Math.min(H * .5, W * .36), cw = catImg.naturalWidth ? ch * catImg.naturalWidth / catImg.naturalHeight : ch * .94;
-    var cx = Math.max(W * .04, 24), cy = H - Math.max(H * .11, 70) - ch;
-    c.save();
-    if (catImg.complete && catImg.naturalWidth) {
-      c.drawImage(night && catInv.ok ? catInv : catImg, cx, cy, cw, ch);
-    }
-    // handwritten message, no box
-    var f1 = Math.max(26, Math.min(W, H) * .07), f2 = Math.max(16, f1 * .62), tx = cx + cw + Math.min(W, H) * .04, ty = cy + ch * .66;
-    c.fillStyle = ink; c.textBaseline = 'alphabetic'; c.globalAlpha = .92; c.lineCap = 'round'; c.strokeStyle = ink;
-    c.font = '700 ' + f1 + 'px Caveat, "Segoe Script", "Bradley Hand", cursive'; c.fillText(MESSAGE[0], tx, ty);
-    c.font = '500 ' + f2 + 'px Caveat, "Segoe Script", "Bradley Hand", cursive'; c.fillText(MESSAGE[1], tx + f1 * .08, ty + f2 * 1.3);
-    c.font = '700 ' + f2 + 'px Caveat, "Segoe Script", "Bradley Hand", cursive'; c.fillText(MESSAGE[2], tx + f1 * .08, ty + f2 * 2.5);
-    var ew = c.measureText(MESSAGE[2]).width, uy = ty + f2 * 2.72;
-    c.lineWidth = f2 * .06; c.globalAlpha = .7; c.beginPath(); c.moveTo(tx + f1 * .05, uy); c.quadraticCurveTo(tx + ew * .5, uy + f2 * .12, tx + ew + f1 * .1, uy - f2 * .04); c.stroke();
-    c.globalAlpha = 1; c.restore();
-  }
-  function paintNoise(W, H, dark) {
-    nz.width = Math.ceil(W / 3); nz.height = Math.ceil(H / 3);
-    var c = nz.getContext('2d'), img = c.createImageData(nz.width, nz.height), d = img.data, base = dark ? 90 : 160;
-    for (var i = 0; i < d.length; i += 4) { d[i] = base + gauss() * 60; d[i + 1] = base + gauss() * 60; d[i + 2] = base + gauss() * 60; d[i + 3] = 255; }
-    c.putImageData(img, 0, 0);
-  }
-  function composite(k) {
-    var W = wall.width, H = wall.height, px = W / innerWidth;   // canvas pixels per CSS pixel
-    wctx.clearRect(0, 0, W, H);
-    try { wctx.filter = k > .02 ? 'blur(' + (k * k * 14 * px) + 'px)' : 'none'; } catch (e) {}
-    wctx.drawImage(scene, 0, 0);
-    try { wctx.filter = 'none'; } catch (e) {}
-    if (k > 0) { wctx.globalAlpha = Math.min(1, k * 1.15); wctx.drawImage(nz, 0, 0, W, H); wctx.globalAlpha = 1; }
-  }
-  function drawWall() {
-    if (!wall) return;
-    document.body.classList.toggle('wall-cat', (wallName === 'cat' || (wallName === 'photo' && !(wallImg.complete && wallImg.naturalWidth))) && !catIsNight());
-    // While the reveal runs, render at half resolution so the per-frame blur stays cheap; the final frame is full resolution.
-    var dpr = revealK > 0 ? .5 : Math.min(2, window.devicePixelRatio || 1);
-    var W = wall.width = Math.floor(innerWidth * dpr), H = wall.height = Math.floor(innerHeight * dpr), dark = isDark();
-    scene.width = W; scene.height = H; paintScene(scene.getContext('2d'), W, H, dark);
-    if (revealK > 0) paintNoise(W, H, dark);
-    composite(revealK);
-  }
-  function reveal() {
-    if (revealRaf) cancelAnimationFrame(revealRaf);
-    if (reduceMotion()) { revealK = 0; drawWall(); return; }
-    revealK = 1; var t0 = null, dur = 2600, n = 0; drawWall();
-    function step(ts) {
-      if (t0 === null) t0 = ts;
-      var p = Math.min(1, (ts - t0) / dur); revealK = Math.pow(1 - p, 1.7);
-      if (n++ % 3 === 0 && revealK > .03) paintNoise(wall.width, wall.height, isDark());
-      composite(revealK);
-      if (p < 1) revealRaf = requestAnimationFrame(step); else { revealK = 0; revealRaf = null; drawWall(); }
-    }
-    revealRaf = requestAnimationFrame(step);
-  }
-  $$('[data-wall]').forEach(function (b) {
-    b.setAttribute('aria-pressed', String(b.dataset.wall === wallName));
-    b.addEventListener('click', function () {
-      wallName = b.dataset.wall; prefs.wall = wallName; save();
-      $$('[data-wall]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
-      reveal();
-    });
-  });
-  window.addEventListener('resize', drawWall);
-  if (document.fonts && document.fonts.load) Promise.all([document.fonts.load('700 20px Caveat'), document.fonts.load('500 20px Caveat')]).then(function () { drawWall(); }, function () {});
+let gl=null;
+try{gl=T&&new T.WebGLRenderer({canvas:$('scene'),antialias:true,alpha:true})}catch(e){}
+if(!gl){$('nogl').hidden=false;$('panel').hidden=true}
+else{
+/* ---------- helpers ---------- */
+const VW=()=>$('scene').clientWidth,VH=()=>$('scene').clientHeight;
+const C=h=>new T.Color(h).convertSRGBToLinear(), PI=Math.PI, cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)), mix=(a,b,t)=>a+(b-a)*t;
+const rnd=(s=>()=>((s=Math.imul(s^s>>>15,2246822519)+0x6D2B79F5|0)>>>0)/4294967296)(7);
+const out=t=>1-(1-t)**3, back=t=>1+2.7*(t-1)**3+1.7*(t-1)**2;
+const bounce=t=>{const n=7.56,d=2.75;return t<1/d?n*t*t:t<2/d?n*(t-=1.5/d)*t+.75:t<2.5/d?n*(t-=2.25/d)*t+.9375:n*(t-=2.625/d)*t+.984};
+let tw=[],now=0;
+const go=(d,f,o={})=>new Promise(r=>tw.push({t0:now+(still?0:o.wait||0),d:still?.001:d,f,e:o.ease||out,r}));
+const wait=s=>go(s,()=>{});
+const mats={},M=(h,r=.72)=>mats[h+r]||(mats[h+r]=new T.MeshStandardMaterial({color:C(h),roughness:r}));
+const SPH=new T.SphereGeometry(1,24,18);
+const add=(p,g,m,x=0,y=0,z=0)=>{const o=new T.Mesh(g,m.isMaterial?m:M(m));o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;p.add(o);return o};
+const S=(p,m,r,x,y,z,sx=1,sy=1,sz=1)=>{const o=add(p,SPH,m,x,y,z);o.scale.set(r*sx,r*sy,r*sz);return o};
+const tex=(w,h,f,rep)=>{const c=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d'));const t=new T.CanvasTexture(c);t.encoding=T.sRGBEncoding;if(rep){t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(...rep)}return t};
 
-  /* ---------- windows ---------- */
-  var z = 10, wins = $$('.win'), cascade = 0;
-  function setFocus(w) {
-    wins.forEach(function (x) { x.classList.remove('focused'); });
-    w.classList.add('focused'); w.style.zIndex = ++z;
-    $('#appname').textContent = w.dataset.title;
-  }
-  function openApp(id) {
-    var w = $('#w-' + id); if (!w) return;
-    if (w.hidden) {
-      w.hidden = false;
-      if (!w.dataset.placed && !isMobile()) {
-        var top = 28 + 60 + cascade * 28, left = Math.max(16, (innerWidth - w.offsetWidth) / 2 - 120 + cascade * 36);
-        left = Math.min(left, innerWidth - w.offsetWidth - 16);
-        w.style.top = top + 'px'; w.style.left = left + 'px'; w.dataset.placed = '1'; cascade = (cascade + 1) % 5;
-      }
-      $('[data-open="' + id + '"].dk').classList.add('open');
-      if (id === 'terminal' && !termBooted) bootTerm();
-      if (id === 'diffusion') { sizeDiff(); if (!diffRan) runDiff(); }
-    }
-    setFocus(w);
-    if (id === 'terminal') setTimeout(function () { $('#termin').focus({ preventScroll: true }); }, 50);
-  }
-  function closeApp(w) { w.hidden = true; $('[data-open="' + w.dataset.app + '"].dk').classList.remove('open'); var vis = wins.filter(function (x) { return !x.hidden; }); if (vis.length) setFocus(vis.sort(function (a, b) { return (+b.style.zIndex || 0) - (+a.style.zIndex || 0); })[0]); else $('#appname').textContent = 'Finder'; }
-  $$('[data-open]').forEach(function (b) { b.addEventListener('click', function () { openApp(b.dataset.open); if (b.dataset.cmd) runCmd(b.dataset.cmd); }); });
-  wins.forEach(function (w) {
-    w.addEventListener('pointerdown', function () { if (!w.classList.contains('focused')) setFocus(w); }, true);
-    $$('[data-act]', w).forEach(function (b) {
-      b.addEventListener('click', function (e) {
-        e.stopPropagation();
-        if (b.dataset.act === 'close') closeApp(w);
-        else if (b.dataset.act === 'min') { w.hidden = true; }
-        else w.classList.toggle('max');
-      });
-    });
-    // drag
-    var tb = $('.titlebar', w), sx, sy, ox, oy, dragging = false;
-    tb.addEventListener('pointerdown', function (e) {
-      if (e.target.closest('button') || isMobile() || w.classList.contains('max')) return;
-      dragging = true; sx = e.clientX; sy = e.clientY; ox = w.offsetLeft; oy = w.offsetTop;
-      w.classList.add('dragging'); tb.setPointerCapture(e.pointerId);
-    });
-    tb.addEventListener('pointermove', function (e) {
-      if (!dragging) return;
-      var nx = ox + e.clientX - sx, ny = oy + e.clientY - sy;
-      nx = Math.max(-w.offsetWidth + 120, Math.min(nx, innerWidth - 120)); ny = Math.max(28, Math.min(ny, innerHeight - 60));
-      w.style.left = nx + 'px'; w.style.top = ny + 'px';
-    });
-    var stop = function () { dragging = false; w.classList.remove('dragging'); };
-    tb.addEventListener('pointerup', stop); tb.addEventListener('pointercancel', stop);
-    tb.addEventListener('dblclick', function (e) { if (!e.target.closest('button')) w.classList.toggle('max'); });
-    // split-pane back button (mobile)
-    $$('[data-back]', w).forEach(function (b) { b.addEventListener('click', function () { w.classList.remove('detail'); }); });
-  });
-  // notes
-  $$('#w-notes [data-note]').forEach(function (b) {
-    b.addEventListener('click', function () {
-      $$('#w-notes [data-note]').forEach(function (x) { x.classList.toggle('on', x === b); });
-      $$('#w-notes .panel').forEach(function (p) { p.hidden = p.id !== 'note-' + b.dataset.note; });
-      $('#w-notes').classList.add('detail'); $('#w-notes .main').scrollTop = 0;
-    });
-  });
+/* ---------- stage ---------- */
+gl.outputEncoding=T.sRGBEncoding;gl.shadowMap.enabled=true;gl.shadowMap.type=T.PCFSoftShadowMap;
+const sc=new T.Scene(),cam=new T.PerspectiveCamera(32,1,.5,140);sc.fog=new T.Fog(0,20,40);
+const hemi=new T.HemisphereLight(0xffffff,0xffffff,1);hemi.color=C('#fff1e6');hemi.groundColor=C('#d8646a');sc.add(hemi);
+const sun=new T.DirectionalLight(C('#ffe9d2'),1);sun.position.set(-6,10,8);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
+Object.assign(sun.shadow.camera,{left:-7,right:7,top:8,bottom:-6,near:1,far:32});sun.shadow.normalBias=.04;sc.add(sun);
+const glow=new T.PointLight(C('#ffb45e'),0,14,1.6);glow.position.set(0,2.6,3.4);sc.add(glow);
+const sky=new T.Mesh(new T.SphereGeometry(110,24,16),new T.ShaderMaterial({side:T.BackSide,depthWrite:false,uniforms:{a:{value:new T.Color()},b:{value:new T.Color()}},vertexShader:'varying float h;void main(){h=normalize(position).y;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'uniform vec3 a,b;varying float h;void main(){gl_FragColor=vec4(mix(b,a,smoothstep(0.,.42,h)),1.);}'}));sc.add(sky);
+const mood={v:0},day=[new T.Color('#b92330'),new T.Color('#d8474a')],nite=[new T.Color('#4a0c18'),new T.Color('#a02230')];
+const setMood=v=>{mood.v=v;const u=sky.material.uniforms;u.a.value.copy(day[0]).lerp(nite[0],v);u.b.value.copy(day[1]).lerp(nite[1],v);sc.fog.color.copy(u.b.value).convertSRGBToLinear();hemi.intensity=mix(.95,.5,v);sun.intensity=mix(.75,.42,v)};
+const FY=-1.25,hill=(x,z)=>{const r=Math.hypot(x,z);return FY+cl((r-7)/12)**2*(1.6+1.3*Math.sin(x*.27+1)*Math.cos(z*.21))};
+{const g=new T.PlaneGeometry(120,120,90,90).rotateX(-PI/2),p=g.attributes.position;for(let i=0;i<p.count;i++)p.setY(i,hill(p.getX(i),p.getZ(i)));g.computeVertexNormals();const m=add(sc,g,M('#fff2e4',.95));m.castShadow=false}
+/* paper-red forest behind */
+{const L=new T.LatheGeometry([[0,3.4],[.5,2.4],[.28,2.4],[.85,1.4],[.5,1.4],[1.15,.3],[.2,.3],[.2,0]].map(a=>new T.Vector2(...a)),9);
+const n=64,im=new T.InstancedMesh(L,new T.MeshStandardMaterial({roughness:.9,flatShading:true,side:T.DoubleSide}),n),o=new T.Object3D(),cs=['#8d1826','#a12433','#7a1420'].map(C);
+for(let i=0;i<n;i++){const x=(rnd()*2-1)*26,z=-7.5-rnd()*17,s=.8+rnd()*1.1;o.position.set(x,hill(x,z)-.1,z);o.scale.set(s,s*(1+rnd()*.35),s);o.rotation.y=rnd()*6;if(Math.hypot(x-5,z+9.5)<2.6)o.scale.setScalar(.001);o.updateMatrix();im.setMatrixAt(i,o.matrix);im.setColorAt(i,cs[i%3])}sc.add(im)}
+/* cabin */
+{const c=new T.Group(),x=5,z=-9.5;c.position.set(x,hill(x,z)-.1,z);c.rotation.y=-.45;sc.add(c);add(c,new T.BoxGeometry(2.4,1.5,1.9),'#7d1522',0,.75,0);
+const r=add(c,new T.CylinderGeometry(1.62,1.62,2.8,3).rotateZ(PI/2).rotateX(PI/2*0),'#fff2e4',0,1.95,0);r.scale.set(1,.72,.98);
+add(c,new T.BoxGeometry(.36,1.1,.36),'#7d1522',.7,2.7,-.2);add(c,new T.BoxGeometry(.46,.14,.46),'#fff2e4',.7,3.3,-.2);
+const w=new T.MeshBasicMaterial({color:C('#ffd98a')});for(const a of[-.7,.7])add(c,new T.BoxGeometry(.5,.55,.06),w,a,.8,.95);add(c,new T.BoxGeometry(.46,.9,.06),'#4d0b16',0,.45,.96)}
 
-  /* ---------- papers ---------- */
-  var pubs = [
-    { t: 'KLIP: Localized Distribution Shift Detection via KL-Divergence with Diffusion Priors in Inverse Problems', a: '<b>Alireza Kheirandish</b>, Jihoon Hong, Sara Fridovich-Keil', v: 'CVPR 2026', s: 'A spatial KL divergence between the clean diffusion prior and the measurement-conditioned posterior gives a calibration-free, per-pixel map of distribution shift.', links: [['Paper', 'https://arxiv.org/abs/2605.31596'], ['CVF PDF', 'https://openaccess.thecvf.com/content/CVPR2026/papers/Kheirandish_KLIP_Localized_Distribution_Shift_Detection_via_KL-Divergence_with_Diffusion_Priors_CVPR_2026_paper.pdf'], ['Code', 'https://github.com/voilalab/KLIP']], bib: '@inproceedings{kheirandish2026klip,\n  title     = {KLIP: Localized Distribution Shift Detection via KL-Divergence with Diffusion Priors in Inverse Problems},\n  author    = {Kheirandish, Alireza and Hong, Jihoon and Fridovich-Keil, Sara},\n  booktitle = {CVPR},\n  year      = {2026}\n}' },
-    { t: 'LACToS: Local Anomaly Detection via Conditional Typicality of Superpixels', a: 'Jihoon Hong, <b>Alireza Kheirandish</b>, Rohan Sanda, Sara Fridovich-Keil', v: 'arXiv 2026', s: 'Superpixel-level conditional typicality under a diffusion prior, computed with an efficient statistical proxy; evaluated on medical, face, and X-ray security images.', links: [['Paper', 'https://arxiv.org/abs/2610.31538'], ['Code', 'https://github.com/voilalab/LACToS']], bib: '@article{hong2026lactos,\n  title   = {LACToS: Local Anomaly Detection via Conditional Typicality of Superpixels},\n  author  = {Hong, Jihoon and Kheirandish, Alireza and Sanda, Rohan and Fridovich-Keil, Sara},\n  journal = {arXiv preprint arXiv:2610.31538},\n  year    = {2026}\n}' },
-    { t: 'SORD: Support-Guided OOD Removal with Diffusion', a: '<b>Alireza Kheirandish</b>, Sara Fridovich-Keil', v: 'arXiv 2026', s: 'Measurement-guided diffusion restoration past localized structured corruption in images and audio, without paired data or a corruption model.', links: [['Paper', 'https://arxiv.org/abs/2610.33194'], ['Code', 'https://github.com/voilalab/SORD']], bib: '@article{kheirandish2026sord,\n  title   = {SORD: Support-Guided OOD Removal with Diffusion},\n  author  = {Kheirandish, Alireza and Fridovich-Keil, Sara},\n  journal = {arXiv preprint arXiv:2610.33194},\n  year    = {2026}\n}' },
-    { t: 'LLM-Augmented Symbolic RL with Landmark-Based Task Decomposition', a: '<b>Alireza Kheirandish</b>, Duo Xu, Faramarz Fekri', v: 'IEEE ICASSP 2025', s: 'A language model decomposes tasks into landmark-based subtasks and proposes first-order logic rule templates, refined by inductive logic programming.', links: [['Paper', 'https://ieeexplore.ieee.org/document/10889431'], ['Code', 'https://github.com/KheirAli/LLM_Landmark']], bib: '@inproceedings{kheirandish2025llmrl,\n  title     = {LLM-Augmented Symbolic RL with Landmark-Based Task Decomposition},\n  author    = {Kheirandish, Alireza and Xu, Duo and Fekri, Faramarz},\n  booktitle = {ICASSP},\n  year      = {2025}\n}' },
-    { t: 'GT-NLP at SemEval-2025 Task 11: EmoRationale, Evidence-Based Emotion Detection via Retrieval-Augmented Generation', a: 'Daniel Saeedi, <b>Alireza Kheirandish</b>, Sirwe Saeedi, Hossein Sahour, Aliakbar Panahi, Iman Naeeni', v: 'SemEval 2025', s: 'Retrieval-augmented, evidence-based multilingual emotion detection without task-specific fine-tuning.', links: [['Paper', 'https://aclanthology.org/2025.semeval-1.90/'], ['Code', 'https://github.com/daniel-saeedi/SemEvalTask11_EmoRationale']], bib: '@inproceedings{saeedi2025emorationale,\n  title     = {GT-NLP at SemEval-2025 Task 11: EmoRationale},\n  author    = {Saeedi, Daniel and Kheirandish, Alireza and Saeedi, Sirwe and Sahour, Hossein and Panahi, Aliakbar and Naeeni, Iman},\n  booktitle = {SemEval},\n  year      = {2025}\n}' },
-    { t: 'KLIP: Localized Distribution Shift Detection via KL-Divergence with Diffusion Priors in Inverse Problems (M.S. thesis)', a: '<b>Alireza Kheirandish</b>; advisor Sara Fridovich-Keil', v: 'Georgia Institute of Technology, 2026', s: 'Master of Science in Electrical and Computer Engineering.', links: [], bib: '' }
-  ];
-  function showPub(i) {
-    var p = pubs[i], el = $('#pubprev');
-    $$('#pubtbl tbody tr').forEach(function (r) { r.classList.toggle('on', +r.dataset.i === i); });
-    var html = '<h3>' + p.t + '</h3><p class="au">' + p.a + ' · ' + p.v + '</p><p style="margin:0">' + p.s + '</p><div class="acts">';
-    p.links.forEach(function (l, k) { html += '<a class="btn' + (k === 0 ? ' pri' : '') + '" href="' + l[1] + '" rel="noopener">' + l[0] + '</a>'; });
-    if (p.bib) html += '<button type="button" class="btn" data-bibtoggle>BibTeX</button><button type="button" class="btn" data-bibcopy>Copy BibTeX</button>';
-    html += '</div>' + (p.bib ? '<pre class="bib" hidden>' + p.bib + '</pre>' : '');
-    el.innerHTML = html;
-    var pre = $('pre', el);
-    var tg = $('[data-bibtoggle]', el); if (tg) tg.addEventListener('click', function () { pre.hidden = !pre.hidden; });
-    var cp = $('[data-bibcopy]', el); if (cp) cp.addEventListener('click', function () { copyText(p.bib, 'BibTeX copied'); });
-  }
-  function copyText(text, msg) {
-    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function () { toast(msg); }, function () { toast('Select and copy manually'); });
-    else toast('Select and copy manually');
-  }
-  $$('#pubtbl tbody tr').forEach(function (r) { r.addEventListener('click', function () { showPub(+r.dataset.i); }); });
-  showPub(0);
-  $('#copyMail').addEventListener('click', function () { copyText($('#mailto').textContent, 'Email address copied'); });
+/* ---------- music box ---------- */
+const gold=new T.MeshStandardMaterial({color:C('#f2b545'),roughness:.32,metalness:.25});
+const disc=(p,r,h,y,m)=>add(p,new T.CylinderGeometry(r,r,h,72),m,0,y,0);
+disc(sc,4.45,.34,FY+.17,'#6f101f');disc(sc,4.3,.62,FY+.6,'#c22a37');
+for(const y of[FY+.36,FY+.92])add(sc,new T.TorusGeometry(4.32,.06,10,90).rotateX(PI/2),gold,0,y,0);
+{const im=new T.InstancedMesh(SPH,M('#fff2e4'),40),o=new T.Object3D();for(let i=0;i<40;i++){const a=i/40*2*PI;o.position.set(Math.sin(a)*4.31,FY+.64,Math.cos(a)*4.31);o.scale.setScalar(.09);o.updateMatrix();im.setMatrixAt(i,o.matrix)}sc.add(im)}
+const key=new T.Group();{const c=new T.CylinderGeometry(.07,.07,.7,12).rotateZ(PI/2);add(key,c,gold,.3,0,0);for(const s of[1,-1])add(key,new T.TorusGeometry(.22,.07,10,24).rotateY(PI/2),gold,.72,.24*s,0);key.position.set(4.25*Math.sin(1.02),FY+.62,4.25*Math.cos(1.02));key.rotation.y=1.02-PI/2;key.userData.hit='key'}
+const keyspin=new T.Group();while(key.children.length)keyspin.add(key.children[0]);key.add(keyspin);sc.add(key);
+const tt=new T.Group();sc.add(tt); /* everything here turns */
+{const m=add(tt,new T.LatheGeometry([[0,.02],[3.9,.02],[4.12,-.04],[4.2,-.16],[4.16,-.3]].map(a=>new T.Vector2(...a)),72),new T.MeshStandardMaterial({color:C('#fff6ec'),roughness:.95,side:T.DoubleSide}));m.castShadow=false;m.userData.hit='snow'}
 
-  /* ---------- reminders ---------- */
-  function remCount() { $('#remcount').textContent = $$('.rem input:not(:checked)').length; }
-  $$('.rem input').forEach(function (c) { c.addEventListener('change', remCount); }); remCount();
+/* ---------- tree: 2,600 needles that swirl into place ---------- */
+const tree=new T.Group();tt.add(tree);
+const Y0=.75,Y1=5.35,rad=y=>1.92*(1-(y-Y0)/(Y1-Y0+.25))+.06;
+add(tree,new T.CylinderGeometry(.2,.3,1.2,10),'#5b2b1c',0,.5,0);
+const leaves=[];{const TI=10;for(let t=0;t<TI;t++){const f=t/(TI-1),yb=mix(Y0,Y1-.35,f),R=rad(yb);for(let j=0;j<5;j++){const g=(j+1)/5,r=R*(.18+.82*g),n=Math.max(6,Math.round(r*2*PI/(.2-.03*f)));for(let i=0;i<n;i++){const a=(i+j*.5+rnd()*.5)/n*2*PI;leaves.push({a,r:r*(.95+rnd()*.1),y:yb+(1-g)*.62*(1-f*.35)+rnd()*.05-.05,s:mix(1,.55,f)*(.85+rnd()*.35),d:mix(.35,1.0,g)+rnd()*.12,g,h:f,c:rnd()})}}}}
+const needles=new T.InstancedMesh(new T.ConeGeometry(.105,.62,5).translate(0,.2,0),new T.MeshStandardMaterial({roughness:.8,flatShading:true}),leaves.length);
+needles.castShadow=needles.receiveShadow=true;tree.add(needles);
+{const a=C('#0b3f2a'),b=C('#2f8a4f'),w=C('#e9f6e6'),c=new T.Color();leaves.forEach((l,i)=>{c.copy(a).lerp(b,cl(l.g*.8+l.c*.35-.2));if(l.g>.9&&l.c>.88)c.copy(w);needles.setColorAt(i,c)})}
+const O=new T.Object3D();O.rotation.order='YXZ';
+const setTree=p=>{leaves.forEach((l,i)=>{const e=out(cl(p*1.9-l.h*.7-l.c*.2)),q=1-e,a=l.a+q*5.5,r=l.r+q*2.6;O.position.set(Math.sin(a)*r,l.y*e+q*.3,Math.cos(a)*r);O.rotation.set(PI/2+l.d*.55-.1,a,0);O.scale.setScalar(Math.max(.001,l.s*e));O.updateMatrix();needles.setMatrixAt(i,O.matrix)});needles.instanceMatrix.needsUpdate=true};
+const hitCone=new T.Mesh(new T.ConeGeometry(2,5.1,32),new T.MeshBasicMaterial({colorWrite:false,depthWrite:false}));hitCone.position.y=3.2;hitCone.userData.hit='tree';tree.add(hitCone);
 
-  /* ---------- terminal ---------- */
-  var out = $('#termout'), tin = $('#termin'), termBooted = false;
-  var files = {
-    'about.txt': 'Alireza (Al) Kheirandish\nPh.D. student, Electrical and Computer Engineering, Georgia Tech\nAdvisor: Sara Fridovich-Keil (VOILA Lab)\nFocus: diffusion models for inverse problems; detecting and removing\n       localized distribution shifts from measurements.',
-    'cv.txt': '',
-    'contact.txt': 'email    akheirandish3@gatech.edu\nscholar  https://scholar.google.com/citations?user=-9IKjn8AAAAJ&hl=en\ngithub   https://github.com/KheirAli\nlinkedin https://www.linkedin.com/in/alireza-kheirandish-b66461175/\nyoutube  https://www.youtube.com/@alirezakheirandish7978'
-  };
-  var cv = {
-    education: '<span class="h">EDUCATION</span>\n  2024–      Ph.D., Electrical and Computer Engineering, Georgia Tech      GPA 4.0\n  2026       M.S., Electrical and Computer Engineering, Georgia Tech       GPA 4.0\n             Thesis: KLIP — localized distribution shift detection\n  2018–2023  B.S., Electrical Engineering (Communications), Sharif Univ.   18.99/20\n             Ranked 6 / 176',
-    experience: '<span class="h">RESEARCH EXPERIENCE</span>\n  2024–      VOILA Lab, Georgia Tech — Graduate Research Assistant\n             Diffusion models, inverse problems, localized distribution shift (KLIP, SORD, LACToS)\n  2024       SENTINEL Lab, Georgia Tech — LLM-augmented symbolic RL, landmark-based task decomposition\n  2025       GT-NLP, Georgia Tech — retrieval-augmented multilingual emotion detection (SemEval-2025)\n  2022–2023  DSP Lab, Sharif Univ. — graph-signal denoising with Graph EMD at low SNR',
-    teaching: '<span class="h">TEACHING (past TA positions)</span>\n  Georgia Tech   Foundations of Computational Imaging (Fall 2025) · Circuit Analysis, ECE 2040 (2024)\n  Sharif         Probabilistic Graphical Models · Probability and Statistics\n                 AI and Biological Computation · EEG Signal Processing',
-    pubs: '<span class="h">PUBLICATIONS</span>\n  [1] KLIP: Localized Distribution Shift Detection via KL-Divergence with Diffusion Priors\n      in Inverse Problems. <b>Kheirandish</b>, Hong, Fridovich-Keil. CVPR 2026.\n      <a href="https://arxiv.org/abs/2605.31596" rel="noopener">arxiv.org/abs/2605.31596</a>\n  [2] LACToS: Local Anomaly Detection via Conditional Typicality of Superpixels.\n      Hong, <b>Kheirandish</b>, Sanda, Fridovich-Keil. arXiv 2026.\n  [3] SORD: Support-Guided OOD Removal with Diffusion. <b>Kheirandish</b>, Fridovich-Keil. arXiv 2026.\n      <a href="https://arxiv.org/abs/2610.33194" rel="noopener">arxiv.org/abs/2610.33194</a>\n  [4] LLM-Augmented Symbolic RL with Landmark-Based Task Decomposition.\n      <b>Kheirandish</b>, Xu, Fekri. ICASSP 2025.\n  [5] GT-NLP at SemEval-2025 Task 11: EmoRationale. Saeedi, <b>Kheirandish</b>, et al. SemEval 2025.',
-    honors: '<span class="h">HONORS &amp; SERVICE</span>\n  159 / ~144,000   Iran National University Entrance Exam (Math/Physics), 2018\n  6 / 176          Sharif EE class rank\n  Board member &amp; community outreach chief, Iranian Student Association, Georgia Tech\n  Board member &amp; treasurer, Sharif University Association (SUTA), Atlanta chapter',
-    skills: '<span class="h">SKILLS</span>\n  Python · C/C++ · MATLAB · PyTorch · TensorFlow · Git · Linux · LaTeX · Blender (3D-printing design)\n  Persian (native) · English (professional)'
-  };
-  files['cv.txt'] = [cv.education, cv.experience, cv.teaching, cv.pubs, cv.honors, cv.skills].join('\n\n');
-  function esc(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
-  function print(html) { var d = document.createElement('div'); d.innerHTML = html; out.appendChild(d); $('#term').scrollTop = 1e9; }
-  // A tiny virtual filesystem for cd / ls / cat. Keys are directories; entries ending in "/" are subdirectories.
-  var FS = {
-    '~': ['about.txt', 'cv.txt', 'contact.txt', 'papers/', 'klip/', 'teaching/'],
-    '~/papers': ['klip_cvpr2026.pdf', 'lactos_arxiv2026.pdf', 'sord_arxiv2026.pdf', 'icassp2025_symbolic_rl.pdf', 'semeval2025_emorationale.pdf'],
-    '~/klip': ['README.md', 'klip.py', 'configs/', 'results/'],
-    '~/klip/configs': ['celeba_deblur.yaml', 'xray_inpaint.yaml', 'medical_sr.yaml'],
-    '~/klip/results': ['README.md'],
-    '~/teaching': ['computational_imaging_f25.md', 'ece2040_circuits.md']
-  };
-  files['papers/sord_arxiv2026.pdf'] = 'SORD: Support-Guided OOD Removal with Diffusion — Kheirandish, Fridovich-Keil — arXiv:2610.33194\nhttps://arxiv.org/abs/2610.33194 · code: https://github.com/voilalab/SORD';
-  files['klip/README.md'] = 'KLIP: Localized Distribution Shift Detection via KL-Divergence with Diffusion Priors in Inverse Problems\nCVPR 2026 · arXiv:2605.31596\n\nusage: python klip.py --config configs/celeba_deblur.yaml\n\nComputes a spatial KL divergence between the clean diffusion prior and the\nmeasurement-conditioned posterior; large values mark where the measurements\ncontradict the prior. No calibration set, no corruption model.';
-  files['klip/klip.py'] = '# KLIP reference implementation\n# see https://arxiv.org/abs/2605.31596';
-  files['klip/results/README.md'] = 'Figures and tables are in the paper; code link coming soon.';
-  files['teaching/computational_imaging_f25.md'] = 'Foundations of Computational Imaging — TA, Fall 2025';
-  files['teaching/ece2040_circuits.md'] = 'ECE 2040 Circuit Analysis — TA, Georgia Tech';
-  var cwd = '~';
-  function resolve(path) {
-    if (!path || path === '~') return '~';
-    var parts = (path[0] === '~' || path[0] === '/' ? [] : cwd.split('/').slice(1)).concat(path.replace(/^~\/?|^\/+/, '').split('/'));
-    var out = [];
-    parts.forEach(function (q) { if (q === '..') out.pop(); else if (q && q !== '.') out.push(q); });
-    return '~' + (out.length ? '/' + out.join('/') : '');
-  }
-  function fileKey(path) { var r = resolve(path); return r.slice(2); }
-  function prompt() { return '<span class="p">al@gatech</span> ' + esc(cwd.split('/').pop() || '~') + ' % '; }
-  function echoCmd(c) { print(prompt() + esc(c)); }
-  function runCmd(raw) {
-    var c = raw.trim(); if (!c) return; echoCmd(c);
-    var parts = c.split(/\s+/), cmd = parts[0].toLowerCase(), arg = parts.slice(1).join(' ');
-    switch (cmd) {
-      case 'cd': { var t = resolve(arg || '~'); if (FS[t]) { cwd = t; $('#cwd').textContent = cwd.split('/').pop() || '~'; } else print('cd: no such directory: ' + esc(arg)); break; }
-      case 'help': print('<span class="d">commands:</span> whoami · cv · education · experience · teaching · pubs · honors · skills · contact · ls · cd &lt;dir&gt; · cat &lt;file&gt; · pwd · open &lt;app&gt; · neofetch · clear'); break;
-      case 'whoami': print('al — Ph.D. student at Georgia Tech, working on diffusion models for inverse problems.'); break;
-      case 'cv': print(files['cv.txt']); break;
-      case 'education': case 'experience': case 'teaching': case 'pubs': case 'publications': case 'honors': case 'skills': print(cv[cmd === 'publications' ? 'pubs' : cmd]); break;
-      case 'contact': print(esc(files['contact.txt'])); break;
-      case 'ls': case 'dir': { var d = resolve(arg || '.'); if (FS[d]) print(FS[d].map(function (f) { return f.slice(-1) === '/' ? '<span class="p">' + f + '</span>' : esc(f); }).join('  ') || '<span class="d">(empty)</span>'); else if (files[fileKey(arg)]) print(esc(arg)); else print('ls: ' + esc(arg) + ': No such file or directory'); break; }
-      case 'cat': { var k = fileKey(arg); if (files[k]) print(k === 'cv.txt' ? files[k] : esc(files[k])); else if (FS[resolve(arg)]) print('cat: ' + esc(arg) + ': Is a directory'); else print('cat: ' + esc(arg || '') + ': No such file or directory'); break; }
-      case 'open': var id = arg.toLowerCase().replace('.app', ''); if ($('#w-' + id)) { openApp(id); print('<span class="ok">opened ' + esc(id) + '</span>'); } else print('open: no app named ' + esc(arg)); break;
-      case 'pwd': print('/Users/al' + cwd.slice(1)); break;
-      case 'date': print(new Date().toString()); break;
-      case 'neofetch': print('<span class="p">al@gatech</span>\n<span class="d">-----------</span>\n<span class="h">OS</span>       Georgia Tech ECE, Ph.D. track\n<span class="h">Host</span>     VOILA Lab (Fridovich-Keil)\n<span class="h">Kernel</span>   Diffusion priors for inverse problems\n<span class="h">Uptime</span>   since 2024\n<span class="h">Shell</span>    PyTorch, Python, MATLAB\n<span class="h">Theme</span>    KLIP · SORD · LACToS\n<span class="h">GPA</span>      4.0 / 4.0'); break;
-      case 'clear': out.innerHTML = ''; break;
-      case 'sudo': print('al is not in the sudoers file. This incident will be reported to Reviewer 2.'); break;
-      case 'exit': closeApp($('#w-terminal')); break;
-      default: print('zsh: command not found: ' + esc(cmd) + '  <span class="d">(try <b>help</b>)</span>');
-    }
-  }
-  function bootTerm() {
-    termBooted = true;
-    print('<span class="d">Last login: ' + new Date().toDateString() + ' on ttys001</span>');
-    runCmd('cat about.txt');
-    print('<span class="d">type <b>help</b> for commands, <b>cv</b> for the full CV</span>');
-  }
-  tin.addEventListener('keydown', function (e) { if (e.key === 'Enter') { runCmd(tin.value); tin.value = ''; } });
-  $('#term').addEventListener('click', function () { tin.focus({ preventScroll: true }); });
+/* star */
+const starShape=(R,r,n=5)=>{const s=new T.Shape();for(let i=0;i<=n*2;i++){const a=i*PI/n,q=i%2?r:R;s[i?'lineTo':'moveTo'](Math.sin(a)*q,Math.cos(a)*q)}return s};
+const ext=(s,d,b)=>new T.ExtrudeGeometry(s,{depth:d,bevelEnabled:true,bevelSize:b,bevelThickness:b,bevelSegments:3,curveSegments:16}).center();
+const starG=new T.Group();starG.position.y=5.72;starG.userData.hit='star';tree.add(starG);
+const starM=new T.MeshStandardMaterial({color:C('#ffd15c'),emissive:C('#ffb02e'),emissiveIntensity:.15,roughness:.4});add(starG,ext(starShape(.42,.19),.1,.05),starM);
+const blob=tex(64,64,c=>{const g=c.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,'rgba(255,255,255,.95)');g.addColorStop(.2,'rgba(255,255,255,.4)');g.addColorStop(.5,'rgba(255,255,255,.09)');g.addColorStop(1,'rgba(255,255,255,0)');c.fillStyle=g;c.fillRect(0,0,64,64)});
+const halo=new T.Sprite(new T.SpriteMaterial({map:blob,color:C('#ffc862'),blending:T.AdditiveBlending,depthWrite:false,transparent:true,opacity:0,fog:false}));halo.scale.setScalar(3);starG.add(halo);starG.scale.setScalar(.001);
 
-  /* ---------- diffusion toy ---------- */
-  var cv2 = $('#diff'), ctx = cv2.getContext('2d'), N = 900, OOD_N = 130, target = [], noise = [], ood = [], diffT = 1, diffRan = false, start = null, dur = 7000, raf = null;
-  function gauss() { var u = 1 - Math.random(), v = Math.random(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(6.283 * v); }
-  function build() {
-    var W = cv2.width, H = cv2.height; target = []; noise = []; ood = [];
-    // In-distribution manifold: a happy face (outline, eyes, smile). OOD set: frowny lips on the same face —
-    // the prior expects a smile, the measurements show a frown, so the shift is localized at the mouth.
-    var cx = W * .5, cy = H * .5, R = H * .38, j = R * .015;
-    for (var i = 0; i < N; i++) {
-      var isO = i < OOD_N, tx, ty, a, u, t;
-      if (isO) {
-        a = Math.PI * (.18 + .64 * Math.random()); t = Math.random();            // lens-shaped lips, corners turned down
-        tx = cx + .46 * R * Math.cos(a);
-        ty = cy + .48 * R - .42 * R * Math.sin(a) + t * .06 * R * Math.sin(a);
-      } else {
-        u = Math.random();
-        if (u < .5) { a = Math.random() * 6.283; tx = cx + R * Math.cos(a) + gauss() * j; ty = cy + R * Math.sin(a) + gauss() * j; }
-        else if (u < .65) { tx = cx + (Math.random() < .5 ? -.35 : .35) * R + gauss() * R * .07; ty = cy - .25 * R + gauss() * R * .07; }
-        else { a = Math.PI * (.2 + .6 * Math.random()); tx = cx + .55 * R * Math.cos(a) + gauss() * j; ty = cy + .12 * R + .55 * R * Math.sin(a) + gauss() * j; }
-      }
-      target.push([tx, ty]); ood.push(isO); noise.push([W * .5 + gauss() * W * .18, H * .5 + gauss() * H * .3]);
-    }
-  }
-  function sizeDiff() { var r = cv2.getBoundingClientRect(); if (r.width < 10) return; cv2.width = Math.floor(r.width * 2); cv2.height = Math.floor(r.height * 2); build(); drawDiff(diffT); }
-  function drawDiff(tt) {
-    if (!target || !target.length || !ctx) return;
-    var W = cv2.width, H = cv2.height; ctx.clearRect(0, 0, W, H);
-    var hl = $('#hl').checked, alpha = Math.pow(tt, 1.6);
-    for (var i = 0; i < N; i++) {
-      var k = ood[i] ? Math.max(alpha, .025) : alpha, x = target[i][0] * (1 - k) + noise[i][0] * k, y = target[i][1] * (1 - k) + noise[i][1] * k;
-      var mark = hl && ood[i] && tt < .25;
-      ctx.beginPath(); ctx.arc(x, y, mark ? 4.4 : 3, 0, 6.283);
-      ctx.fillStyle = mark ? '#c77dff' : '#9be37a'; ctx.globalAlpha = mark ? .95 : .7; ctx.fill();
-    }
-    ctx.globalAlpha = 1; $('#tstep').textContent = 't = ' + tt.toFixed(2);
-  }
-  function frame(ts) { if (start === null) start = ts; var p = Math.min(1, (ts - start) / dur); diffT = 1 - p; drawDiff(diffT); if (p < 1) raf = requestAnimationFrame(frame); }
-  function runDiff() { diffRan = true; if (raf) cancelAnimationFrame(raf); start = null; if (reduceMotion()) { diffT = 0; drawDiff(0); } else raf = requestAnimationFrame(frame); }
-  function reduceMotion() { return $('#motion').checked || window.matchMedia('(prefers-reduced-motion: reduce)').matches; }
-  $('#restart').addEventListener('click', runDiff);
-  $('#hl').addEventListener('change', function () { drawDiff(diffT); });
-  $('#motion').checked = !!prefs.motion;
-  $('#motion').addEventListener('change', function () { prefs.motion = $('#motion').checked; save(); });
-  window.addEventListener('resize', function () { if (!$('#w-diffusion').hidden) sizeDiff(); });
-  new ResizeObserver(function () { if (!$('#w-diffusion').hidden) sizeDiff(); }).observe($('#w-diffusion'));
+/* fairy lights */
+const NB=130,PAL={festive:['#ffcf5c','#ff6b5e','#8df0b4','#fff1c9','#9bdcff'],candy:['#ff5468','#ffffff','#ff9fb0'],gold:['#ffd37a','#ffc04a','#fff0c4'],ice:['#c8f0ff','#ffffff','#8fd6ff']};
+const bulbs=new T.InstancedMesh(new T.SphereGeometry(.052,10,8),new T.MeshBasicMaterial(),NB),bp=new Float32Array(NB*3),bc=new Float32Array(NB*3);
+for(let i=0;i<NB;i++){const f=i/(NB-1),y=mix(Y0+.12,Y1-.1,f**.86),a=f**.9*2*PI*8,r=rad(y)+.12;bp.set([Math.sin(a)*r,y,Math.cos(a)*r],i*3);O.position.set(...bp.slice(i*3,i*3+3));O.rotation.set(0,0,0);O.scale.setScalar(1);O.updateMatrix();bulbs.setMatrixAt(i,O.matrix);bulbs.setColorAt(i,new T.Color(0,0,0))}
+const gg=new T.BufferGeometry();gg.setAttribute('position',new T.BufferAttribute(bp,3));gg.setAttribute('color',new T.BufferAttribute(bc,3));
+const glows=new T.Points(gg,new T.PointsMaterial({size:.62,map:blob,vertexColors:true,blending:T.AdditiveBlending,depthWrite:false,transparent:true,fog:false}));tree.add(bulbs,glows);bulbs.visible=glows.visible=false;
+const li={on:0,pal:PAL.festive.map(C),pulse:0},tc=new T.Color(),offc=C('#7c8f80');
+const drawLights=t=>{for(let i=0;i<NB;i++){const k=li.on*cl((still?.8:.62+.38*Math.sin(t*2.1+i*1.7))+li.pulse*.6,0,1.3);tc.copy(offc).lerp(li.pal[i%li.pal.length],cl(li.on));bulbs.setColorAt(i,tc);tc.copy(li.pal[i%li.pal.length]).multiplyScalar(k*.75);tc.toArray(bc,i*3)}bulbs.instanceColor.needsUpdate=gg.attributes.color.needsUpdate=true;starM.emissiveIntensity=.15+li.on*(.75+li.pulse*.5);halo.material.opacity=li.on*(.5+.12*Math.sin(t*1.6)+li.pulse*.25);glow.intensity=li.on*(1.5+li.pulse*.6)};
 
-  /* ---------- finder ---------- */
-  var folders = {
-    desktop: { path: 'al › Desktop', items: [
-      { k: 'doc', n: 'KLIP_CVPR26.pdf', href: 'https://arxiv.org/abs/2605.31596', tag: 'PDF' },
-      { k: 'doc', n: 'Alireza_Kheirandish_CV.pdf', href: 'assets/Alireza_Kheirandish_CV.pdf', tag: 'PDF' } ] },
-    documents: { path: 'al › Documents', items: [
-      { k: 'fo', n: 'Papers', folder: 'papers' }, { k: 'fo', n: 'Photos', folder: 'photos' },
-      { k: 'doc', n: 'Alireza_Kheirandish_CV.pdf', href: 'assets/Alireza_Kheirandish_CV.pdf', tag: 'PDF' },
-      { k: 'doc', n: 'MS_thesis_KLIP.pdf', href: 'https://arxiv.org/abs/2605.31596', tag: 'PDF' },
-      { k: 'doc', n: 'KLIP_supplement.pdf', href: 'https://openaccess.thecvf.com/content/CVPR2026/supplemental/Kheirandish_KLIP_Localized_Distribution_CVPR_2026_supplemental.pdf', tag: 'PDF' } ] },
-    papers: { path: 'al › Documents › Papers', items: [
-      { k: 'doc', n: 'KLIP (CVPR 2026)', href: 'https://openaccess.thecvf.com/content/CVPR2026/papers/Kheirandish_KLIP_Localized_Distribution_Shift_Detection_via_KL-Divergence_with_Diffusion_Priors_CVPR_2026_paper.pdf', tag: 'PDF' },
-      { k: 'fo', n: 'KLIP code', href: 'https://github.com/voilalab/KLIP' },
-      { k: 'doc', n: 'LACToS (arXiv 2026)', href: 'https://arxiv.org/abs/2610.31538', tag: 'PDF' },
-      { k: 'doc', n: 'SORD (arXiv 2026)', href: 'https://arxiv.org/abs/2610.33194', tag: 'PDF' },
-      { k: 'doc', n: 'LLM Symbolic RL (ICASSP 2025)', href: 'https://ieeexplore.ieee.org/document/10889431', tag: 'PDF' },
-      { k: 'doc', n: 'EmoRationale (SemEval 2025)', href: 'https://aclanthology.org/2025.semeval-1.90/', tag: 'PDF' },
-      { k: 'app', n: 'Open in Papers.app', app: 'papers' } ] },
-    photos: { path: 'al › Pictures', items: [ { k: 'app', n: 'Open in Photos.app', app: 'photos' } ] },
-    projects: { path: 'al › Projects', items: [
-      { k: 'fo', n: 'Protein mutation effect', href: 'https://github.com/KheirAli/Multi-Modal-Protein-Mutation-Effect' },
-      { k: 'fo', n: 'EEG/EOG drowsiness glasses', href: 'https://github.com/KheirAli/Wearable-Glasses-for-EEG-EOG-sensing' } ] },
-    apps: { path: 'al › Applications', items: [] },
-    gatech: { path: 'gatech.edu', items: [
-      { k: 'fo', n: 'School of ECE', href: 'https://www.ece.gatech.edu/' },
-      { k: 'fo', n: 'VOILA Lab', href: 'https://sarafridov.github.io/' } ] }
-  };
-  var dockSvg = {}; $$('#dock .dk[data-open]').forEach(function (b) { dockSvg[b.dataset.open] = $('svg', b).outerHTML; });
-  Object.keys(dockSvg).forEach(function (id) { folders.apps.items.push({ k: 'app', n: $('[data-open="' + id + '"].dk .tip').textContent, app: id }); });
-  function showFolder(id) {
-    var f = folders[id]; if (!f) return;
-    $('#fpath').textContent = f.path; $('#findertitle').textContent = f.path.split(' › ').pop();
-    $$('#w-finder [data-folder]').forEach(function (b) { b.classList.toggle('on', b.dataset.folder === id); });
-    var g = $('#fgrid'); g.innerHTML = '';
-    f.items.forEach(function (it) {
-      var el = document.createElement(it.href ? 'a' : 'button'); el.className = 'ffile';
-      if (it.href) { el.href = it.href; el.target = '_blank'; el.rel = 'noopener'; } else el.type = 'button';
-      var icon = it.k === 'fo' ? '<span class="fo"></span>' : it.k === 'doc' ? '<span class="doc"><i></i><i></i><i></i><span>' + it.tag + '</span></span>' : it.k === 'img' ? '<span class="img"></span>' : '<span class="app">' + (dockSvg[it.app] || '') + '</span>';
-      el.innerHTML = icon + '<span>' + it.n + '</span>';
-      if (it.folder) el.addEventListener('click', function () { showFolder(it.folder); });
-      if (it.app) el.addEventListener('click', function () { openApp(it.app); if (it.cmd) runCmd(it.cmd); });
-      g.appendChild(el);
-    });
-    $('#w-finder').classList.add('detail');
-  }
-  $$('#w-finder [data-folder]').forEach(function (b) { b.addEventListener('click', function () { showFolder(b.dataset.folder); }); });
-  showFolder('desktop'); $('#w-finder').classList.remove('detail');
+/* ---------- ornaments ---------- */
+const BALL=['#d92c3a','#f6c25b','#fff3e2','#ff9d94','#5fb8c9'];
+const heartS=()=>{const s=new T.Shape();s.moveTo(0,-.2);s.bezierCurveTo(-.34,.06,-.2,.26,0,.12);s.bezierCurveTo(.2,.26,.34,.06,0,-.2);return s};
+const stripes=tex(64,64,c=>{c.fillStyle='#fff8ee';c.fillRect(0,0,64,64);c.fillStyle='#d92c3a';c.beginPath();for(const x of[-64,0,64]){c.moveTo(x,64);c.lineTo(x+32,64);c.lineTo(x+96,0);c.lineTo(x+64,0)}c.fill()},[9,1]);
+class Hook extends T.Curve{getPoint(t){const L=.34,q=t*1.6;return q<1?new T.Vector3(.07,-.2+L*q,0):new T.Vector3(.07*Math.cos((q-1)/.6*PI),-.2+L+.07*1.1*Math.sin((q-1)/.6*PI),0)}}
+const GEO={star:ext(starShape(.2,.09),.04,.025),heart:ext(heartS(),.05,.03),cane:new T.TubeGeometry(new Hook,30,.034,8),bell:new T.LatheGeometry([[0,.17],[.08,.15],[.11,.02],[.13,-.08],[.18,-.13],[.15,-.13],[0,-.1]].map(a=>new T.Vector2(...a)),20),ball:new T.SphereGeometry(.17,22,16)};
+const caneM=new T.MeshStandardMaterial({map:stripes,roughness:.45});
+const KINDS={ball:c=>[new T.MeshStandardMaterial({color:C(BALL[c]),roughness:.25,metalness:.1})],star:()=>[gold],heart:()=>[M('#ff5f6d',.35)],cane:()=>[caneM],bell:()=>[gold]};
+const orn=[];
+const hang=(o,mine,wt=0)=>{const g=new T.Group(),r=rad(o.y)+.17;add(g,GEO[o.k],KINDS[o.k](o.c)[0]);if(o.k==='ball'){const cap=add(g,new T.CylinderGeometry(.045,.045,.06,10),gold,0,.18,0);cap.castShadow=false}if(o.k==='bell')S(g,M('#8a4a1c'),.045,0,-.14,0);
+g.position.set(Math.sin(o.a)*r,o.y,Math.cos(o.a)*r);g.rotation.y=o.a;g.userData.sw=0;tree.add(g);orn.push({g,mine});g.scale.setScalar(.001);go(.55,e=>g.scale.setScalar(Math.max(.001,e*1.15)),{ease:back,wait:wt});return g};
+const unhang=o=>{orn.splice(orn.indexOf(o),1);go(.7,e=>{o.g.position.y-=.12*e;o.g.scale.setScalar(Math.max(.001,1-e))}).then(()=>tree.remove(o.g))};
+let kind='ball';
+const addMine=o=>{hang(o,true);st.mine.push(o);if(st.mine.length>70){st.mine.shift();unhang(orn.find(x=>x.mine))}save();$('undo').disabled=false;ding(880+rnd()*400)};
+const undo=()=>{const o=[...orn].reverse().find(x=>x.mine);if(o){unhang(o);st.mine.pop();save()}$('undo').disabled=!st.mine.length};
+$('undo').onclick=undo;
+const IC={ball:'<circle cx="12" cy="13.5" r="7.5" fill="#d92c3a"/><rect x="10" y="3" width="4" height="4" rx="1" fill="#f6c25b"/><path d="M8 11a4.500 4.500 0 0 1 3-2.500" stroke="#fff" stroke-width="1.500" fill="none" stroke-linecap="round"/>',star:'<path d="m12 2.500 2.900 6.100 6.600.8-4.900 4.600 1.300 6.600L12 17.300l-5.900 3.300 1.300-6.600L2.500 9.400l6.600-.8z" fill="#f2b545"/>',heart:'<path d="M12 20.500C2 13.500 4 5 8.500 5 10.500 5 12 7 12 7s1.500-2 3.500-2C20 5 22 13.500 12 20.500z" fill="#ff5f6d"/>',cane:'<path d="M9 21V8a4 4 0 0 1 8 0v1" fill="none" stroke="#f4dfd0" stroke-width="4.500" stroke-linecap="round"/><path d="M9 21V8a4 4 0 0 1 8 0v1" fill="none" stroke="#d92c3a" stroke-width="4.500" stroke-dasharray="3 3"/>',bell:'<path d="M12 3c4 0 5 3 5 7 0 3.500 2.500 5 2.500 7h-15c0-2 2.500-3.500 2.500-7 0-4 1-7 5-7z" fill="#f2b545"/><circle cx="12" cy="19" r="2.200" fill="#a8602a"/>'};
+$('tray').innerHTML=Object.keys(IC).map(k=>`<button data-k="${k}" aria-label="${k==='cane'?'candy cane':k}" aria-pressed="${k===kind}"><svg viewBox="0 0 24 24">${IC[k]}</svg></button>`).join('');
+$('tray').onclick=e=>{const b=e.target.closest('button');if(!b)return;kind=b.dataset.k;for(const x of $('tray').children)x.setAttribute('aria-pressed',x===b);say('Now tap the tree where it should go.')};
 
-  /* ---------- messages (FAQ) ---------- */
-  var faq = [
-    ['What do you work on?', 'Diffusion models for inverse problems. Specifically: detecting when the measurements disagree with the prior, localizing that disagreement in space, and restoring the signal anyway. KLIP (CVPR 2026), SORD (arXiv 2026), and LACToS (arXiv 2026) are the three papers so far.'],
-    ['KLIP in one sentence?', 'A spatial KL divergence between the clean diffusion prior and the measurement-conditioned posterior gives you a per-pixel map of distribution shift, with no calibration set and no corruption model. <a href="https://arxiv.org/abs/2605.31596" rel="noopener">arXiv</a>.'],
-    ['Who is your advisor?', 'Sara Fridovich-Keil, in the VOILA Lab at Georgia Tech ECE.'],
-    ['Where did you study?', 'B.S. in Electrical Engineering at Sharif University of Technology (ranked 6 of 176), then M.S. (2026) and now Ph.D. at Georgia Tech.'],
-    ['Open to collaborations?', 'Yes. I\'ve found that real science comes from communication as much as from code. If you have an interesting idea, related work you think I should know about, a dataset with a distribution shift in it, or an inverse problem where the prior is suspect, email me at akheirandish3@gatech.edu.'],
-    ['Where are you from?', 'I grew up in Iran and moved to Atlanta for graduate school.'],
-    ['What do you teach?', 'I\'m not teaching this semester. Previously I was a TA for Foundations of Computational Imaging and Circuit Analysis at Georgia Tech, and for PGMs, Probability and Statistics, AI and Biological Computation, and EEG Signal Processing at Sharif.'],
-    ['Tools you use?', 'Python and PyTorch most days, MATLAB and C/C++ when needed, LaTeX for everything written, and Blender for 3D-printing designs.']
-  ];
-  var chips = $('#chips'), thread = $('#thread');
-  faq.forEach(function (q, i) {
-    var b = document.createElement('button'); b.type = 'button'; b.textContent = q[0];
-    b.addEventListener('click', function () {
-      var me = document.createElement('div'); me.className = 'bub me'; me.textContent = q[0]; thread.appendChild(me);
-      b.disabled = true; thread.scrollTop = 1e9;
-      setTimeout(function () { var al = document.createElement('div'); al.className = 'bub al'; al.innerHTML = q[1]; thread.appendChild(al); thread.scrollTop = 1e9; }, reduceMotion() ? 0 : 450);
-    });
-    chips.appendChild(b);
-  });
+/* ---------- animals, all spheres ---------- */
+const face=(g,y,z,dx,r=.055,ch='#ff9d94')=>{const e=[];for(const s of[-1,1]){const b=new T.Group();b.position.set(dx*s,y,z);g.add(b);S(b,M('#23130f',.25),r,0,0,0,1,1.15,.6);S(b,new T.MeshBasicMaterial({color:0xffffff}),r*.32,-r*.3,r*.45,r*.5);e.push(b);S(g,ch,r*1.25,dx*1.62*s,y-r*1.9,z-.05,1,.62,.45)}g.userData.eyes=e};
+const scarf=(g,c,y,r,z=0)=>{const o=add(g,new T.TorusGeometry(r,.075,10,30).rotateX(PI/2),c,0,y,z);o.scale.y=1.25;const t=S(g,c,.09,r*.5,y-.15,z+r*.85,1,2,.6);t.rotation.z=.15};
+const hat=(g,y,s=1,z=0)=>{const h=new T.Group();h.position.set(0,y,z);h.rotation.z=-.22;h.scale.setScalar(s);g.add(h);add(h,new T.ConeGeometry(.24,.46,20),'#d92c3a',0,.2,0);const b=add(h,new T.TorusGeometry(.23,.07,10,24).rotateX(PI/2),'#fff8f0',0,0,0);S(h,'#fff8f0',.09,0,.46,0)};
+const MAKE=[
+g=>{S(g,'#26384a',.42,0,.46,0,1,1.12,.92);S(g,'#fffaf2',.34,0,.42,.12,.95,1.05,.9);S(g,'#26384a',.34,0,.98,0,1.05,.95,.98);for(const s of[-1,1]){S(g,'#fffaf2',.17,.12*s,.95,.2,1,1.15,.9);S(g,'#26384a',.2,.42*s,.5,.02,.4,1.25,.7).rotation.z=.4*s;S(g,'#f39a2d',.13,.16*s,.05,.16,1,.45,1.35)}S(g,'#f39a2d',.075,0,.9,.36,1.25,.7,1.2);face(g,1.0,.34,.13);scarf(g,'#d92c3a',.72,.3)},
+g=>{S(g,'#fffaf4',.46,0,.42,0,1,.94,1);S(g,'#fffaf4',.35,0,1.0,0);add(g,new T.ConeGeometry(.055,.3,12).rotateX(PI/2),'#f39a2d',0,.98,.45);for(const y of[.62,.44,.27])S(g,'#23130f',.04,0,y,y>.5?.41:.45);for(const s of[-1,1]){const a=add(g,new T.CylinderGeometry(.022,.03,.5,6),'#6b3a22',.55*s,.62,0);a.rotation.z=-1.0*s}const h=new T.Group();h.position.y=1.29;h.rotation.z=.14;g.add(h);add(h,new T.CylinderGeometry(.32,.32,.05,24),'#14573f');add(h,new T.CylinderGeometry(.2,.22,.34,24),'#14573f',0,.18,0);add(h,new T.CylinderGeometry(.222,.225,.08,24),'#d92c3a',0,.07,0);face(g,1.07,.31,.13);scarf(g,'#14573f',.74,.29)},
+g=>{const b='#b9713f',k='#fbe6cf';S(g,b,.38,0,.46,-.05,.95,1,1.05);S(g,k,.27,0,.42,.13,.9,1.05,.9);for(const s of[-1,1]){S(g,b,.12,.17*s,.12,.2,.8,1.2,.9);S(g,'#5b2f1d',.09,.17*s,.04,.24,1,.6,1.1);S(g,b,.17,.4*s,1.16,-.04,1.3,.55,.5).rotation.z=.45*s;S(g,k,.1,.42*s,1.16,.03,1.3,.5,.4).rotation.z=.45*s;const a=add(g,new T.CylinderGeometry(.025,.035,.3,7),'#7a4a2a',.16*s,1.42,-.05);a.rotation.z=-.28*s;const t=add(g,new T.CylinderGeometry(.02,.025,.16,7),'#7a4a2a',.25*s,1.46,-.05);t.rotation.z=-1.0*s;S(g,k,.05,.2*s,.7,-.25)}S(g,b,.36,0,1.02,0,1,.95,.95);S(g,k,.2,0,.9,.24,1.15,.8,.8);S(g,M('#e3303f',.3),.085,0,.96,.42);face(g,1.08,.32,.17);scarf(g,'#f6c25b',.75,.28)},
+g=>{const b=M('#b5682f',.85),w='#fff8ee';S(g,b,.4,0,1.02,0,1,1,.5);S(g,b,.33,0,.48,0,1,1.15,.55);for(const s of[-1,1]){S(g,b,.16,.38*s,.6,0,1.5,.85,.8).rotation.z=.35*s;S(g,b,.17,.17*s,.14,0,.95,1.25,.85);const c=add(g,new T.TorusGeometry(.1,.022,8,16,PI),w,.52*s,.64,.02);c.rotation.set(0,PI/2,0);const l=add(g,new T.TorusGeometry(.12,.022,8,18,PI),w,.17*s,.14,.03);l.rotation.x=.5}for(const y of[.66,.48,.32])S(g,y>.5?'#d92c3a':y>.4?'#14573f':'#d92c3a',.05,0,y,.18,1,1,.7);const m=add(g,new T.TorusGeometry(.11,.02,8,20,PI),w,0,.96,.2);m.rotation.z=PI;const q=add(g,new T.TorusGeometry(.33,.022,8,40),w,0,1.02,.1);face(g,1.08,.2,.13,.05);hat(g,1.38,.7)},
+g=>{const b='#8a5636',k='#e7c39d';S(g,b,.42,0,.44,0,1,1,.92);S(g,k,.29,0,.42,.17,1,1.05,.8);for(const s of[-1,1]){S(g,b,.14,.3*s,1.3,-.02,1,1,.6);S(g,k,.085,.3*s,1.3,.05,1,1,.5);S(g,b,.15,.4*s,.55,.12,.75,1.35,.8).rotation.z=.5*s;S(g,b,.17,.24*s,.12,.24,1,.9,1.1);S(g,k,.1,.24*s,.12,.41,1,1,.4)}S(g,b,.4,0,1.04,0,1.05,.93,.95);S(g,k,.18,0,.93,.28,1.2,.85,.8);S(g,M('#23130f',.3),.055,0,1.0,.43,1.3,.85,.8);face(g,1.1,.34,.17);hat(g,1.4,.85,.02)},
+g=>{const b='#fffaf4',k='#ffb7b2';S(g,b,.4,0,.42,0,1,1,.95);for(const s of[-1,1]){const e=new T.Group();e.position.set(.14*s,1.25,-.03);e.rotation.z=-.16*s;g.add(e);S(e,b,.12,0,.3,0,1,3,.65);S(e,k,.07,0,.3,.05,1,3.3,.6);S(g,b,.16,.2*s,.1,.2,.95,.7,1.5);S(g,b,.11,.22*s,.5,.32,.9,1.2,.9)}S(g,b,.37,0,.98,0,1.06,.93,.95);S(g,k,.042,0,.96,.36,1.3,.9,.8);S(g,b,.13,0,.35,-.4);face(g,1.05,.32,.15);scarf(g,'#2b8f8b',.72,.29)}];
+const deg=PI/180,GA=[-74,-45,-15,15,45,74],pets=[],gifts=[];
 
-  /* ---------- photos ---------- */
-  // Drop your images in assets/photos/ and list them here. Captions are optional.
-  var PHOTOS = [
-    { src: 'assets/photos/01.jpg', cap: 'Presenting KLIP at CVPR 2026' },
-    { src: 'assets/photos/02.jpg', cap: 'M.S. commencement, Georgia Tech' },
-    { src: 'assets/photos/03.jpg', cap: 'SUTA: 25 years of a connected global community' },
-    { src: 'assets/photos/04.jpg', cap: 'Entrepreneurship event in Atlanta' },
-    { src: 'assets/photos/05.jpg', cap: 'In the mountains' },
-    { src: 'assets/photos/06.jpg', cap: 'Game night, with my cat' },
-    { src: 'assets/photos/07.jpg', cap: 'The VOILA Lab at Coda, Georgia Tech' }
-  ];
-  var pgrid = $('#pgrid'), lbIdx = 0, hues = [340, 205, 25, 265, 150, 45, 300, 190];
-  PHOTOS.forEach(function (p, i) {
-    var b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', p.cap || 'Photo ' + (i + 1));
-    var img = document.createElement('img'); img.src = p.src; img.alt = p.cap || ''; img.loading = 'lazy';
-    img.addEventListener('error', function () {
-      img.remove(); p.missing = true;
-      b.style.background = 'linear-gradient(135deg, hsl(' + hues[i % 8] + ' 55% 45%), hsl(' + ((hues[i % 8] + 40) % 360) + ' 60% 30%))';
-      b.innerHTML = '<span class="ph-empty"><span>' + (p.cap || 'Photo ' + (i + 1)) + '</span><code>' + p.src + '</code></span>';
-      b.disabled = true;
-    });
-    b.appendChild(img); b.addEventListener('click', function () { openLb(i); }); pgrid.appendChild(b);
-  });
-  $('#phsub').textContent = PHOTOS.length + ' items · images load from assets/photos/';
-  function openLb(i) { lbIdx = i; var p = PHOTOS[i]; if (p.missing) return; $('#lbimg').src = p.src; $('#lbimg').alt = p.cap || ''; $('#lbcap').textContent = (p.cap || '') + '  ' + (i + 1) + ' / ' + PHOTOS.length; $('#lb').hidden = false; }
-  function stepLb(d) { var n = PHOTOS.length; for (var k = 0; k < n; k++) { lbIdx = (lbIdx + d + n) % n; if (!PHOTOS[lbIdx].missing) { openLb(lbIdx); return; } } }
-  $('#lbx').addEventListener('click', function () { $('#lb').hidden = true; });
-  $('#lbp').addEventListener('click', function () { stepLb(-1); }); $('#lbn').addEventListener('click', function () { stepLb(1); });
-  $('#lb').addEventListener('click', function (e) { if (e.target === $('#lb')) $('#lb').hidden = true; });
-  document.addEventListener('keydown', function (e) { if ($('#lb').hidden) return; if (e.key === 'Escape') $('#lb').hidden = true; if (e.key === 'ArrowLeft') stepLb(-1); if (e.key === 'ArrowRight') stepLb(1); });
+/* ---------- gifts ---------- */
+const pat=(bg,fg,k)=>new T.MeshStandardMaterial({roughness:.7,map:tex(128,128,c=>{c.fillStyle=bg;c.fillRect(0,0,128,128);c.fillStyle=fg;if(k==='dot')for(const[x,y]of[[32,32],[96,96]]){c.beginPath();c.arc(x,y,13,0,7);c.fill()}if(k==='bar'){c.fillRect(0,0,20,128);c.fillRect(64,0,20,128)}if(k==='tri')for(const[x,y]of[[32,20],[96,84]]){c.beginPath();c.moveTo(x,y);c.lineTo(x+20,y+34);c.lineTo(x-20,y+34);c.fill()}},[2,2])});
+const WRAP=[[pat('#fff3e2','#d92c3a','dot'),'#d92c3a',.92,.8],[pat('#14573f','#2b7a59','tri'),'#f6c25b',1.02,1.0],[pat('#f6c25b','#ffe2a0','bar'),'#c22a37',.95,.72],[pat('#d92c3a','#fff3e2','bar'),'#14573f',.9,.95],[pat('#ff9d94','#fff3e2','dot'),'#fff3e2',1.0,.74],[pat('#2b8f8b','#fff3e2','tri'),'#fff3e2',.9,.9]];
+WRAP.forEach(([m,rib,w,h],i)=>{const g=new T.Group(),a=GA[i]*deg,r=2.62+(i%2)*.12;g.position.set(Math.sin(a)*r,0,Math.cos(a)*r);g.rotation.y=a+(rnd()-.5)*.5;g.userData={hit:'gift',i};const B=(p,x,y,z,mm,Y)=>add(p,new T.BoxGeometry(x,y,z),mm,0,Y,0),R=M(rib,.45);
+B(g,w,h,w,m,h/2+.02);B(g,w+.02,h,.17,R,h/2+.02);B(g,.17,h,w+.02,R,h/2+.02);const hole=add(g,new T.PlaneGeometry(w-.1,w-.1).rotateX(-PI/2),new T.MeshBasicMaterial({color:C('#3a0f14')}),0,h+.026,0);hole.castShadow=false;
+const lid=new T.Group();lid.position.y=h+.02;g.add(lid);B(lid,w+.1,.2,w+.1,m,.08);B(lid,w+.12,.205,.18,R,.08);B(lid,.18,.205,w+.12,R,.08);for(const s of[-1,1]){const t=add(lid,new T.TorusGeometry(.14,.05,10,22),R,.15*s,.3,0);t.scale.set(1.25,.85,1.3);t.rotation.z=.45*s}S(lid,R,.08,0,.23,0);
+g.visible=false;tt.add(g);gifts.push({g,lid,h,open:false,busy:false});
+const p=new T.Group();MAKE[i](p);const pa=[-74,-36,-11.5,11.5,36,74][i]*deg,pr=3.52;p.userData.hit='pet';p.userData.i=i;p.visible=false;p.scale.setScalar(.92);tt.add(p);pets.push({p,x:Math.sin(pa)*pr,z:Math.cos(pa)*pr,a:pa,gx:g.position.x,gz:g.position.z,hop:0,out:false,ph:rnd()*6})});
 
-  /* ---------- menu bar ---------- */
-  var openMenu = null;
-  function closeMenus() { if (!openMenu) return; $('#dd-' + openMenu).hidden = true; $('[data-menu="' + openMenu + '"]').setAttribute('aria-expanded', 'false'); openMenu = null; }
-  function showMenu(name, btn) {
-    closeMenus(); openMenu = name; var dd = $('#dd-' + name); dd.hidden = false; btn.setAttribute('aria-expanded', 'true');
-    var r = btn.getBoundingClientRect(); dd.style.left = Math.min(r.left, innerWidth - dd.offsetWidth - 8) + 'px';
-    if (name === 'window') {
-      var list = $('#winlist'); list.innerHTML = '';
-      wins.forEach(function (w) { var b = document.createElement('button'); b.type = 'button'; b.innerHTML = (w.hidden ? '' : '<span class="k">●</span> ') + w.dataset.title; b.addEventListener('click', function () { openApp(w.dataset.app); closeMenus(); }); list.appendChild(b); });
-    }
-    if (name === 'view') $('#motionmark').textContent = $('#motion').checked ? '✓' : '';
-  }
-  $$('[data-menu]').forEach(function (b) {
-    b.addEventListener('click', function (e) { e.stopPropagation(); if (openMenu === b.dataset.menu) closeMenus(); else showMenu(b.dataset.menu, b); });
-    b.addEventListener('mouseenter', function () { if (openMenu && openMenu !== b.dataset.menu) showMenu(b.dataset.menu, b); });
-  });
-  document.addEventListener('click', function (e) { if (!e.target.closest('.dd')) closeMenus(); });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeMenus(); });
-  function focusedWin() { return wins.filter(function (w) { return !w.hidden; }).sort(function (a, b) { return (+b.style.zIndex || 0) - (+a.style.zIndex || 0); })[0]; }
-  $$('.dd [data-do]').forEach(function (b) {
-    b.addEventListener('click', function () {
-      var d = b.dataset.do, w = focusedWin(); closeMenus();
-      if (d.indexOf('open:') === 0) openApp(d.slice(5));
-      else if (d.indexOf('wall:') === 0) { var t = $('[data-wall="' + d.slice(5) + '"]'); if (t) t.click(); }
-      else if (d === 'about' || d === 'settings') openApp('settings');
-      else if (d === 'reveal') reveal();
-      else if (d === 'sleep') $('#sleep').hidden = false;
-      else if (d === 'close' && w) closeApp(w);
-      else if (d === 'min' && w) w.hidden = true;
-      else if (d === 'zoom' && w) w.classList.toggle('max');
-      else if (d === 'front') wins.forEach(function (x) { if ($('[data-open="' + x.dataset.app + '"].dk').classList.contains('open')) x.hidden = false; });
-      else if (d === 'copyemail') copyText('akheirandish3@gatech.edu', 'Email address copied');
-      else if (d === 'copybib') copyText(pubs[0].bib, 'BibTeX copied');
-      else if (d === 'theme') applyTheme(isDark() ? 'light' : 'dark');
-      else if (d === 'motion') { $('#motion').checked = !$('#motion').checked; $('#motion').dispatchEvent(new Event('change')); }
-      else if (d === 'helpterm') { openApp('terminal'); runCmd('help'); }
-    });
-  });
-  $('#sleep').addEventListener('click', function () { $('#sleep').hidden = true; });
-  document.addEventListener('keydown', function (e) {
-    if (!(e.metaKey || e.ctrlKey)) return; var w = focusedWin();
-    if (e.key === 'w' && w) { e.preventDefault(); closeApp(w); } else if (e.key === 'm' && w) { e.preventDefault(); w.hidden = true; } else if (e.key === 'n') { e.preventDefault(); openApp('notes'); }
-  });
+/* ---------- confetti, hearts, snow ---------- */
+const NC=420,cp=new Float32Array(NC*3).fill(-99),cc=new Float32Array(NC*3),cv=Array.from({length:NC},()=>({l:0,v:[0,0,0]}));let ci=0;
+const cg=new T.BufferGeometry();cg.setAttribute('position',new T.BufferAttribute(cp,3));cg.setAttribute('color',new T.BufferAttribute(cc,3));const conf=new T.Points(cg,new T.PointsMaterial({size:.13,vertexColors:true,fog:false}));conf.frustumCulled=false;sc.add(conf);
+const burst=(v,n,cols,pw=1)=>{if(still)return;const cs=cols.map(C);for(let i=0;i<n;i++){const k=ci++%NC,a=rnd()*6.28,q=rnd();cp.set([v.x,v.y,v.z],k*3);cs[k%cs.length].toArray(cc,k*3);cv[k]={l:1.6+rnd(),v:[Math.cos(a)*q*2.4*pw,(2.6+rnd()*3.4)*pw,Math.sin(a)*q*2.4*pw]}}cg.attributes.color.needsUpdate=true};
+const heartT=tex(64,64,c=>{c.fillStyle='#ff6675';c.beginPath();c.moveTo(32,56);c.bezierCurveTo(-8,28,10,4,32,20);c.bezierCurveTo(54,4,72,28,32,56);c.fill()}),heartM=new T.SpriteMaterial({map:heartT,fog:false,depthWrite:false});
+const love=o=>{const v=o.getWorldPosition(new T.Vector3());for(let i=0;i<5;i++){const s=new T.Sprite(heartM),x=(rnd()-.5)*.9;s.scale.setScalar(.001);sc.add(s);go(1.3,e=>{s.position.set(v.x+x*e+Math.sin(e*7+i)*.08,v.y+1.3+e*1.5,v.z+.3);s.scale.setScalar(.34*Math.sin(cl(e)*PI)+.001)},{wait:i*.1,ease:t=>t}).then(()=>sc.remove(s))}};
+const NS=2400,sp=new Float32Array(NS*3),sv=[];for(let i=0;i<NS;i++){sp.set([(rnd()*2-1)*13,rnd()*15-1.5,(rnd()*2-1)*11],i*3);sv.push([.5+rnd()*.7,rnd()*6])}
+const sg=new T.BufferGeometry();sg.setAttribute('position',new T.BufferAttribute(sp,3));sg.setDrawRange(0,0);const flakes=new T.Points(sg,new T.PointsMaterial({size:.13,map:tex(32,32,c=>{c.fillStyle='#fff';c.beginPath();c.arc(16,16,13,0,7);c.fill()}),alphaTest:.8,transparent:true,opacity:.95,fog:false}));flakes.frustumCulled=false;sc.add(flakes);
+const snow={n:0,to:0,wind:0,windTo:0};
 
-  /* ---------- boot ---------- */
-  try { reveal(); } catch (e) { revealK = 0; try { drawWall(); } catch (e2) {} }
-  // Safety net: if the reveal animation stalls (background tab, throttled timers), finish it anyway.
-  setTimeout(function () { if (revealK > 0) { if (revealRaf) cancelAnimationFrame(revealRaf); revealRaf = null; revealK = 0; drawWall(); } }, 4500);
-  openApp('notes');
-  if (!isMobile()) { var w = $('#w-notes'); w.style.width = Math.min(760, innerWidth - 32) + 'px'; w.style.height = Math.min(440, innerHeight - 170) + 'px'; w.style.top = '56px'; w.style.left = Math.max(16, innerWidth - w.offsetWidth - 120) + 'px'; }
-})();
+/* ---------- sound: a small music box ---------- */
+let ac=null,playing=false,timer=0;
+const note=(f,v=.16,d=1.3)=>{if(!ac)return;const t=ac.currentTime+.01;for(const[m,g,l]of[[1,1,d],[3.01,.22,d*.35],[6.2,.07,d*.12]]){const o=ac.createOscillator(),a=ac.createGain();o.frequency.value=f*m;a.gain.setValueAtTime(0,t);a.gain.linearRampToValueAtTime(v*g,t+.006);a.gain.exponentialRampToValueAtTime(.0001,t+l);o.connect(a).connect(ac.destination);o.start(t);o.stop(t+l+.05)}};
+const ding=f=>{if(playing)note(f,.08,.8)};
+const hz=n=>{const m=/^([A-G])(\d)$/.exec(n);return 440*2**(({C:0,D:2,E:4,F:5,G:7,A:9,B:11}[m[1]]+12*(+m[2]+1)-69)/12)};
+/* Jingle Bells (1857) and We Wish You a Merry Christmas (traditional) */
+const J='E5 1 E5 1 E5 2 E5 1 E5 1 E5 2 E5 1 G5 1 C5 1.5 D5 .5 E5 4 F5 1 F5 1 F5 1.5 F5 .5 F5 1 E5 1 E5 1 E5 .5 E5 .5 ';
+const SONGS=[{t:.27,b:4,p:0,m:J+'E5 1 D5 1 D5 1 E5 1 D5 2 G5 2 '+J+'G5 1 G5 1 F5 1 D5 1 C5 4',r:'C3 C3 C3 C3 F3 C3 G3 G3 C3 C3 C3 C3 F3 C3 G3 C3'},
+{t:.38,b:3,p:1,m:'G4 1 C5 1 C5 .5 D5 .5 C5 .5 B4 .5 A4 1 A4 1 A4 1 D5 1 D5 .5 E5 .5 D5 .5 C5 .5 B4 1 G4 1 G4 1 E5 1 E5 .5 F5 .5 E5 .5 D5 .5 C5 1 A4 1 G4 .5 G4 .5 A4 1 D5 1 B4 1 C5 3',r:'C3 F3 D3 G3 E3 A3 F3 C3'}].map(s=>{const a=s.m.trim().split(/\s+/),q=[];let b=0;for(let i=0;i<a.length;i+=2){q.push({f:hz(a[i])*2**.5,b});b+=+a[i+1]}s.r.split(' ').forEach((n,i)=>q.push({f:hz(n)*2**.5,b:s.p+i*s.b,low:1}));q.sort((x,y)=>x.b-y.b);return{t:s.t,q,len:b+2}});
+let si=0,qi=0,t0=0;
+const tick=()=>{if(!playing)return;const s=SONGS[si],b=(ac.currentTime-t0)/s.t;while(qi<s.q.length&&s.q[qi].b<=b){const n=s.q[qi++];note(n.f,n.low?.07:.15,n.low?1.8:1.3);if(!n.low)li.pulse=1}if(b>s.len){si=(si+1)%SONGS.length;qi=0;t0=ac.currentTime+.4}timer=setTimeout(tick,20)};
+const music=on=>{if(on===playing)return;playing=on;$('music').setAttribute('aria-pressed',on);$('music').setAttribute('aria-label',on?'Stop music':'Play music');$('music').title=on?'Stop music':'Play music';clearTimeout(timer);if(on){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume();qi=0;t0=ac.currentTime+.15;tick()}catch(e){playing=false;$('music').setAttribute('aria-pressed',false)}}};
+$('music').onclick=()=>run(playing?'music.stop()':'music.play()');
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing)music(false)});
+
+/* ---------- what the code can do ---------- */
+const nice=['#f6c25b','#fff3e2','#ff9d94','#2b8f8b','#d92c3a'];
+let spin=0,vel=0,dance=0,size=1;
+const wp=(o,y=0)=>{const v=o.getWorldPosition(new T.Vector3());v.y+=y;return v};
+const land=(q,quick)=>{q.out=true;q.p.visible=true;return go(quick?.01:.95,e=>{q.p.position.set(mix(q.gx,q.x,e),(quick?0:Math.sin(cl(e)*PI)*1.9+(1-e)*.5),mix(q.gz,q.z,e));q.twirl=(1-e)*6.28;q.p.scale.setScalar(.92*mix(.35,1,cl(e*1.6)))},{ease:t=>t}).then(()=>{q.hop=quick?0:1})};
+async function open(i){const b=gifts[i],q=pets[i];if(!b||b.busy||!b.g.visible)return;if(b.open){meet(i);return}b.busy=true;$('tip').hidden=true;tipOn=false;
+const ry=b.g.rotation.y;await go(.55,e=>{b.g.rotation.z=Math.sin(e*28)*.07*(1-e*.4);b.g.rotation.y=ry+Math.sin(e*22)*.05},{ease:t=>t});b.g.rotation.z=0;
+burst(wp(b.g,b.h+.2),60,nice);[784,988,1175,1568].forEach((f,k)=>setTimeout(()=>ding(f),k*80));popLid(b);await land(q);love(q.p);b.open=true;b.busy=false;if(!st.opened.includes(i)){st.opened.push(i);save()}
+meet(i);say(st.opened.length<6?`${PETS[i].n} is awake. ${6-st.opened.length} still sleeping.`:'Everybody is awake! Try friends.dance()');if(st.opened.length===6)setTimeout(()=>cmds.friends.dance(),900)}
+const popLid=(b,quick)=>{const l=b.lid,y=l.position.y;if(quick){l.visible=false;return}go(1.0,e=>{l.position.set(0,y+Math.sin(e*PI*.75)*2.2,-1.6*e);l.rotation.set(-e*5,0,e*2);l.scale.setScalar(Math.max(.001,1-cl(e*2-1)))},{ease:t=>t}).then(()=>l.visible=false)};
+const wish=()=>{const v=wp(starG);burst(v,90,['#ffe08a','#fff3e2','#ffc04a'],1.15);li.pulse=1.6;[1047,1319,1568,2093].forEach((f,k)=>setTimeout(()=>ding(f),k*110))};
+const num=(a,d,lo,hi)=>{const n=parseFloat(a);return isFinite(n)?cl(n,lo,hi):d};
+const cmds={
+tree:{async grow(a){if(!built){built=true;await go(2.6,setTree,{ease:t=>t});await go(.6,e=>starG.scale.setScalar(Math.max(.001,e)),{ease:back})}
+ const n=num(a,1,.5,1.35),s=size;size=n;if(n!==s)go(1.1,e=>tree.scale.setScalar(mix(s,n,e)),{ease:back});return a&&parseFloat(a)>1.35?'As big as the box can hold.':a?'Tree is now '+n+' times the size.':''},
+ spin(){vel=9;return'Wheee.'},
+ hang(a){const k=Object.keys(GEO).includes(a)?a:kind,o={k,a:-spin+(rnd()-.5)*2,y:mix(1,4.6,rnd()),c:rnd()*5|0};addMine(o);return'One '+(k==='cane'?'candy cane':k)+', hung.'},
+ undo(){undo();return''},clear(){while(st.mine.length)undo();return'Your ornaments are back in the box.'}},
+lights:{on(){bulbs.visible=glows.visible=true;const a=li.on;return go(1.4,e=>{li.on=mix(a,1,e);setMood(mix(mood.v,1,e))}).then(()=>'')},
+ off(){const a=li.on,m=mood.v;go(1,e=>{li.on=mix(a,0,e);setMood(mix(m,0,e))});return'Cozy off. lights.on() brings it back.'},
+ color(a){if(!Object.hasOwn(PAL,a))return'Colors: '+Object.keys(PAL).join(', ');li.pal=PAL[a].map(C);li.pulse=1;if(li.on<.5)cmds.lights.on();return'Lights set to '+a+'.'}},
+gifts:{async drop(){const all=gifts.map((b,i)=>{b.g.visible=true;b.g.position.y=9;return go(1.15,e=>{b.g.position.y=9*(1-e)},{ease:bounce,wait:i*.13})});await Promise.all(all);return'Six gifts landed. Tap one.'},
+ open(a){const n=parseInt(a)-1,i=gifts[n]?n:gifts.findIndex(b=>!b.open);if(i<0)return'They are all open.';open(i);return''}},
+snow:{fall(){snow.to=800;snow.windTo=0;return''},storm(){snow.to=NS;snow.windTo=5;return'Hold on to your hat.'},stop(){snow.to=0;return'Clear skies.'}},
+star:{wish(){wish();return'Make a wish.'}},
+friends:{dance(){const n=pets.filter(q=>q.out).length;if(!n)return'Nobody is awake yet. Open a gift first.';dance=6;return n===1?'One small dancer.':n+' small dancers.'}},
+music:{play(){music(true);return'The box is wound up.'},stop(){music(false);return''}}};
+cmds.gift=cmds.gifts;cmds.light=cmds.lights;
+let built=false,tipOn=false;
+
+/* ---------- the code panel ---------- */
+const hl=s=>esc(s).replace(/&#34;.*?&#34;|&#39;.*?&#39;|(?<![&#\w.])\d*\.?\d+(?![\w;])/g,m=>`<span class="s">${m}</span>`).replace(/\.([a-z]+)(?=\()/g,'.<span class="f">$1</span>');
+const line=(h)=>{const d=document.createElement('div');d.innerHTML=h;$('log').append(d);while($('log').children.length>60)$('log').firstChild.remove();$('log').scrollTop=1e6;return d};
+const say=t=>t&&line(`<span class="c">// ${esc(t)}</span>`);
+async function run(src){const s=src.trim();if(!s)return;line(hl(s));let m=/^(?:const\s+|let\s+)?friend\s*=\s*["'](.*)["']\s*;?$/.exec(s);if(m){$('friend').value=m[1].slice(0,18);setName(m[1]);return say('Hello, '+(st.name||'you')+'.')}
+if(/^help\b/.test(s))return say(Object.keys(cmds).filter(k=>k!=='gift'&&k!=='light').map(k=>k+'.'+Object.keys(cmds[k]).join('/')).join('  '));
+m=/^(\w+)\.(\w+)\s*(?:\(\s*["']?(.*?)["']?\s*\))?\s*;?$/.exec(s);const o=m&&Object.hasOwn(cmds,m[1])&&cmds[m[1]],f=o&&Object.hasOwn(o,m[2])&&o[m[2]];
+if(!f)return say('No such command yet. Type help() to see them all.');say(await f(m[3]))}
+const CH=['lights.color("candy")','tree.spin()','snow.storm()','star.wish()','music.play()','friends.dance()','tree.grow(1.3)','lights.color("ice")','lights.off()','lights.on()','snow.fall()','help()'];
+$('chips').innerHTML=CH.map(c=>`<button type="button">${esc(c)}</button>`).join('');
+$('chips').onclick=e=>{const b=e.target.closest('button');if(b)run(b.textContent)};
+$('run').onsubmit=e=>{e.preventDefault();const v=$('cmd').value;$('cmd').value='';run(v||$('cmd').placeholder)};
+
+/* ---------- meeting and adopting ---------- */
+const ps=new T.Scene(),pc=new T.PerspectiveCamera(29,1,.1,20);{const h=new T.HemisphereLight(0xffffff,0xffffff,.85);h.groundColor=C('#e8898a');ps.add(h);const d=new T.DirectionalLight(C('#fff0dc'),.8);d.position.set(-2,3,4);ps.add(d);pc.position.set(.7,1.25,4.3);pc.lookAt(0,.95,0)}
+const shots={};
+const shoot=(w,h,s,c)=>{gl.setPixelRatio(1);gl.setSize(w,h,false);gl.clear();gl.render(s,c);const k=document.createElement('canvas');k.width=w;k.height=h;k.getContext('2d').drawImage(gl.domElement,0,0);layout();gl.render(sc,cam);return k};
+const portrait=i=>{if(shots[i])return shots[i];const g=new T.Group();MAKE[i](g);ps.add(g);shots[i]=shoot(560,560,ps,pc);ps.remove(g);return shots[i]};
+let cur=0;
+const meet=i=>{cur=i;const p=PETS[i];$('cpic').src=portrait(i).toDataURL();$('cpic').alt=`${p.n} the ${p.k}`;$('cname').textContent=`${p.n} the ${p.k}`;$('cwish').textContent=p.w;$('adopt').textContent=st.adopted===i?'See your postcard':`Adopt ${p.n}`;$('card').hidden=false;$('panel').classList.add('away');$('adopt').focus({preventScroll:true})};
+const unmeet=()=>{$('card').hidden=true;$('panel').classList.remove('away')};
+$('later').onclick=unmeet;
+const wrapText=(c,t,x,y,w,lh)=>{let l='';for(const k of t.split(' ')){if(l&&c.measureText(l+' '+k).width>w){c.fillText(l,x,y);y+=lh;l=k}else l=l?l+' '+k:k}c.fillText(l,x,y);return y+lh};
+let card=null;
+$('psave').onclick=async()=>{if(!card)return;const f=new File([card],'christmas-postcard.jpg',{type:'image/jpeg'});if(matchMedia('(pointer:coarse)').matches&&navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]});return}catch(e){if(e.name==='AbortError')return}}const a=document.createElement('a'),u=URL.createObjectURL(card);a.href=u;a.download=f.name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5e3)};
+async function postcard(i){try{await Promise.all([document.fonts.load('80px Shrikhand'),document.fonts.load('36px Figtree'),document.fonts.load('600 36px Figtree')])}catch(e){}
+const W=1080,H=1350,k=document.createElement('canvas'),c=k.getContext('2d'),p=PETS[i];k.width=W;k.height=H;const art=portrait(i);
+const e0=el;el=.13;aim(W,950,{x:0,y:20,w:W,h:900});c.drawImage(shoot(W,950,sc,cam),0,0);el=e0;layout();
+c.fillStyle='#fff3e2';c.fillRect(0,950,W,400);c.beginPath();c.fillStyle='#a81d2b';c.arc(870,1130,175,0,7);c.fill();c.drawImage(art,870-215,1105-215,430,430);
+c.fillStyle='#a81d2b';c.font='400 62px Shrikhand, Georgia';let y=wrapText(c,'Merry Christmas'+(st.name?', '+st.name:''),56,1034,590,66);
+c.fillStyle='#2a0a10';c.font='600 32px Figtree, sans-serif';y=wrapText(c,`You adopted ${p.n} the ${p.k}.`,56,y+2,570,40);c.font='400 32px Figtree, sans-serif';y=wrapText(c,p.w,56,y+2,570,40);c.fillStyle='#a81d2b';c.font='400 34px Shrikhand, Georgia';c.fillText('From Al, Christmas 2026',56,Math.min(1318,y+18));
+$('ppic').src=k.toDataURL('image/jpeg',.92);k.toBlob(b=>card=b,'image/jpeg',.92);$('ppic').alt=`Postcard: ${p.n} the ${p.k} in front of the Christmas tree`;$('post').hidden=false;$('psave').focus({preventScroll:true})}
+$('adopt').onclick=()=>{const first=st.adopted!==cur;st.adopted=cur;save();const q=pets[cur];q.hop=1;love(q.p);if(first){burst(wp(q.p,1),50,nice);say(`${PETS[cur].n} is yours now.`)}setTimeout(()=>{unmeet();postcard(cur)},first&&!still?900:0)};
+const unpost=()=>$('post').hidden=true;$('pclose').onclick=unpost;$('post').onclick=e=>{if(e.target===$('post'))unpost()};
+addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('post').hidden)unpost();else unmeet()}});
+
+/* ---------- camera and touch ---------- */
+let el=.13;
+const aim=(w,h,f)=>{const ppu=Math.min(f.w/(f.w<560?8.3:9.6),f.h/8.9),D=h/(2*Math.tan(cam.fov*PI/360)*ppu);cam.setViewOffset(w,h,-(f.x+f.w/2-w/2),-(f.y+f.h/2-h/2),w,h);cam.position.set(0,2.05+D*Math.sin(el),D*Math.cos(el));cam.lookAt(0,2.05,0);cam.updateMatrixWorld();sc.fog.near=D+3;sc.fog.far=D+26};
+const layout=()=>{gl.setPixelRatio(Math.min(devicePixelRatio||1,2));gl.setSize(VW(),VH(),false);layoutCam()};
+const ro=new ResizeObserver(()=>layout());ro.observe($('stage'));ro.observe(document.body);
+const ray=new T.Raycaster(),mp=new T.Vector2(),cv0=$('scene');let dn=null;
+const pick=e=>{mp.set(e.clientX/VW()*2-1,1-e.clientY/VH()*2);ray.setFromCamera(mp,cam);const L=[key,starG,hitCone,...tt.children.filter(o=>o.userData.hit&&o.visible)];for(const h of ray.intersectObjects(L,true)){let o=h.object;while(o&&!o.userData.hit)o=o.parent;if(o)return{o,h,k:o.userData.hit}}};
+cv0.addEventListener('pointerdown',e=>{dn={x:e.clientX,y:e.clientY,lx:e.clientX,ly:e.clientY,mv:0};try{cv0.setPointerCapture(e.pointerId)}catch(x){}vel=0});
+cv0.addEventListener('pointermove',e=>{if(!dn){const p=pick(e);cv0.style.cursor=p&&p.k!=='snow'?'pointer':'';return}const dx=e.clientX-dn.lx,dy=e.clientY-dn.ly;dn.mv=Math.max(dn.mv,Math.hypot(e.clientX-dn.x,e.clientY-dn.y));dn.lx=e.clientX;dn.ly=e.clientY;if(dn.mv>6){spin+=dx*.009;vel=dx*.35;el=cl(el+dy*.003,.05,.62);layoutCam()}});
+const layoutCam=()=>{const r=$('stage').getBoundingClientRect(),up=r.left<60?44:0;aim(VW(),VH(),{x:r.left,y:r.top-up,w:r.width||VW(),h:Math.max(r.height+up,120)})};
+cv0.addEventListener('pointercancel',()=>dn=null);
+cv0.addEventListener('pointerup',e=>{const d=dn;dn=null;if(!d||d.mv>6)return;vel=0;const p=pick(e);if(!p)return;
+if(p.k==='gift')open(p.o.userData.i);
+else if(p.k==='pet'){const i=p.o.userData.i;pets[i].hop=1;love(p.o);ding(1300);meet(i)}
+else if(p.k==='star')run('star.wish()');
+else if(p.k==='key')run(playing?'music.stop()':'music.play()');
+else if(p.k==='tree'&&built){const v=tree.worldToLocal(p.h.point.clone());addMine({k:kind,a:Math.atan2(v.x,v.z),y:cl(v.y,.85,5.1),c:rnd()*5|0})}
+else if(p.k==='snow')burst(p.h.point,16,['#ffffff','#fff3e2'],.55)});
+
+/* ---------- frame ---------- */
+let last=0,nudge=4;const tv=new T.Vector3();
+const frame=ms=>{requestAnimationFrame(frame);const t=ms/1000,dt=Math.min(.05,t-last||.016);last=t;now+=dt;
+for(const a of[...tw]){if(now<a.t0)continue;const p=cl((now-a.t0)/a.d);a.f(a.e(p));if(p>=1){tw.splice(tw.indexOf(a),1);a.r()}}
+if(!dn){spin+=vel*dt;vel*=Math.exp(-1.5*dt);if(playing&&!still)spin+=.28*dt}tt.rotation.y=spin+(still?0:Math.sin(t*.35)*.05);if(playing)keyspin.rotation.x+=dt*2.4;
+li.pulse*=Math.exp(-4*dt);if(bulbs.visible)drawLights(t);starG.rotation.y=Math.sin(t*.6)*.3-tt.rotation.y;
+if(dance>0)dance-=dt;for(const q of pets)if(q.out&&q.p.visible){q.hop=Math.max(0,q.hop-dt*1.6);{const w=Math.atan2(Math.sin(q.a+tt.rotation.y),Math.cos(q.a+tt.rotation.y));q.p.rotation.y=w*.35-tt.rotation.y+(q.twirl||0)}const landed=!tw.length||q.p.position.y<.6;if(landed){const dz=dance>0&&!still;q.p.position.y=Math.abs(Math.sin(q.hop*PI*2))*.55*q.hop+(dz?Math.abs(Math.sin(t*7+q.ph))*.32:0);q.p.rotation.z=dz?Math.sin(t*7+q.ph)*.16:0;q.p.scale.y=.92*(1+(still?0:Math.sin(t*2.4+q.ph)*.018))}const bl=!still&&(t*.9+q.ph)%3.4<.1?.1:1;for(const e of q.p.userData.eyes)e.scale.y=bl}
+if((nudge-=dt)<0&&!still){nudge=2.6;const w=gifts.filter(b=>b.g.visible&&!b.open&&!b.busy&&b.g.position.y<.01),b=w[rnd()*w.length|0];if(b)go(.5,e=>{if(!b.busy){b.g.rotation.z=Math.sin(e*18)*.05*(1-e);b.g.position.y=Math.sin(cl(e)*PI)*.12}},{ease:x=>x})}
+snow.n+=cl(snow.to-snow.n,-900*dt,500*dt);snow.wind=mix(snow.wind,snow.windTo,1-Math.exp(-dt));sg.setDrawRange(0,snow.n|0);if(!still){for(let i=0;i<(snow.n|0);i++){const k=i*3,v=sv[i];sp[k+1]-=v[0]*(1+snow.wind*.45)*dt;sp[k]+=(Math.sin(t+v[1])*.25+snow.wind)*dt;if(sp[k+1]<-1.4){sp[k+1]=13.5}if(sp[k]>13)sp[k]-=26}sg.attributes.position.needsUpdate=true}
+let al=false;for(let i=0;i<NC;i++){const q=cv[i];if(q.l<=0)continue;al=true;q.l-=dt;q.v[1]-=7.5*dt;const k=i*3;cp[k]+=q.v[0]*dt;cp[k+1]=Math.max(-1.1,cp[k+1]+q.v[1]*dt);cp[k+2]+=q.v[2]*dt;if(q.l<=0)cp[k+1]=-99}if(al)cg.attributes.position.needsUpdate=true;
+if(tipOn){const b=gifts[2].open?gifts[3]:gifts[2];tv.copy(wp(b.g,b.h+.75)).project(cam);$('tip').style.transform=`translate(${(tv.x+1)/2*VW()}px,${(1-tv.y)/2*VH()+(still?0:Math.sin(t*3)*4)}px) translate(-50%,-100%)`}
+gl.render(sc,cam)};
+
+/* ---------- the program ---------- */
+const type=async s=>{const d=line('');if(!still)for(let i=1;i<=s.length;i++){d.innerHTML=hl(s.slice(0,i));await wait(.028)}d.innerHTML=hl(s);$('log').scrollTop=1e6};
+async function program(){
+const D=[['ball',.2,1.3,0],['ball',1.3,2.1,1],['bell',-.7,1.9,0],['ball',-1.5,1.2,4],['heart',.55,2.6,0],['ball',-.35,3.1,2],['cane',-1.1,2.7,0],['star',.9,1.5,0],['ball',.25,3.9,0],['ball',2.4,1.5,2],['ball',3.3,2.3,0],['cane',-2.4,1.9,0],['ball',2.7,3.1,3],['bell',-2.0,3.2,0],['ball',4.0,1.2,1],['heart',-.75,3.9,0],['ball',-.2,1.15,3]];
+await type('tree.grow()');snow.to=250;await cmds.tree.grow();
+D.forEach(([k,a,y,c],i)=>hang({k,a,y,c},false,i*.05));st.mine.forEach((o,i)=>{if(GEO[o.k])hang(o,true,.8+i*.03)});$('undo').disabled=!st.mine.length;
+await type('lights.on()');await cmds.lights.on();
+await type('gifts.drop(6)');const g=cmds.gifts.drop();for(const i of st.opened)if(gifts[i]){popLid(gifts[i],true);gifts[i].open=true}
+const said=await g;st.opened.forEach(i=>pets[i]&&land(pets[i]));
+await type('snow.fall()');cmds.snow.fall();
+say(st.opened.length===6?'Welcome back. Everybody missed you.':st.opened.length?'Welcome back. '+(6-st.opened.length)+' still sleeping.':said);
+if(!st.opened.length){tipOn=true;$('tip').hidden=false}}
+setMood(0);setTree(0);layout();requestAnimationFrame(frame);
+program();
+}
+}
 </script>
 </body>
 </html>
