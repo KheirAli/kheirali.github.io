@@ -64,6 +64,7 @@ header .sig{font:400 22px/1.1 Shrikhand,Georgia,serif;color:var(--gold)}
 .t output{display:inline-block;width:4ch;color:var(--gold)}
 .t input{flex:1;height:40px;margin:0;accent-color:var(--gold);touch-action:pan-y}
 #pane-s{display:flex;flex-direction:column}#pane-s .log{flex:1 1 auto}#pane-s .chips{flex:none}
+.sd{display:flex;align-items:center;gap:8px;margin-bottom:4px}.sd input{flex:1;width:4em;height:40px;font:16px "JetBrains Mono",ui-monospace,monospace;color:var(--gold);background:#072318;border:0;border-radius:8px;padding:0 10px}.sd button{flex:none;min-height:40px;padding:0 14px;background:var(--pine2);font:13px "JetBrains Mono",ui-monospace,monospace}.sd button:hover{background:#226a50}
 .eq{color:#b9d3c6;white-space:nowrap;overflow:hidden}
 .log{height:88px;overflow-y:auto;margin:4px 0;overflow-wrap:anywhere;scrollbar-width:thin}
 .log div{min-height:22px}
@@ -94,6 +95,7 @@ header .sig{font:400 22px/1.1 Shrikhand,Georgia,serif;color:var(--gold)}
 .card div>button{margin:0 6px 4px 0}
 .card .go{padding:0 12px}.card .no{background:none;padding:0 10px;text-decoration:underline;text-underline-offset:3px}
 @media(max-width:639px){.opts button{min-height:30px}}@media(max-height:700px) and (max-width:639px){.log{height:62px}.opts button{min-height:28px}header p{font-size:15px}}
+@media(max-width:639px) and (max-height:760px){main{padding:12px;gap:4px}.panes>[aria-hidden=true]{display:none}.eq{display:none}#pane-s .log{flex:none;height:46px}header h1{font-size:30px}header p{font-size:15px;margin-top:4px}header .sig{font-size:19px;margin-top:4px}#stat{min-height:0}.t{min-height:36px}}
 @media(min-width:900px),(min-width:640px) and (max-height:760px){
 main{grid-template:minmax(0,1fr) auto auto minmax(0,1fr)/clamp(290px,38vw,400px) minmax(0,1fr);gap:18px 20px;padding:24px clamp(16px,3vw,40px)}
 header{grid-area:2/1}header .sig{font-size:26px!important}.dock{grid-area:3/1}#stage{grid-area:1/2/5/3}
@@ -106,6 +108,7 @@ header h1{font-size:clamp(38px,4.6vw,52px);padding:0}header p{font-size:17px;mar
 <div class="panes">
 <div id="pane-s" role="tabpanel" aria-labelledby="tab-s">
 <div class="t code"><label for="t">t = <output id="tv" for="t">1000</output></label><input id="t" type="range" min="0" max="1000" value="1000" disabled aria-label="Noise level of the tree, from 0 to 1000"></div>
+<form class="sd code" id="sf"><label for="seed">seed =</label><input id="seed" inputmode="numeric" maxlength="6" autocomplete="off" value="1225"><button>Load</button><button type="button" id="newseed">New</button></form>
 <div class="code eq" id="eq">x_t = 0.00·tree + 1.00·noise</div>
 <div class="code log" id="log" role="log" tabindex="0" aria-label="Program output"></div>
 <div class="chips" id="chips"></div>
@@ -163,17 +166,27 @@ const dec=t=>t.split('.').filter(q=>RX.test(q)).slice(-80);
 const pack=()=>{const o=[];let n=0;for(const q of[...st.bag].reverse()){if((n+=q.length+1)>6000||o.length>79)break;o.unshift(q)}return o};
 const hex7=()=>[...crypto.getRandomValues(new Uint8Array(4))].map(b=>b.toString(16).padStart(2,'0')).join('').slice(0,7);
 
-/* ---------- what this visitor keeps ---------- */
-const KEY='al-christmas-2026-v2';
-let st={bag:[],mine:[],sent:[],opened:[],adopted:null,design:{s:'note',c:2,d:0,p:'stripes',n:''}};
-try{const v=JSON.parse(localStorage.getItem(KEY));if(v)Object.assign(st,v);else{const o=JSON.parse(localStorage.getItem('al-christmas-2026')||'null');if(o){const old=['pip','button','maple','crumb','mochi','marsh'];st.opened=(o.opened||[]).map(i=>old[i]).filter(Boolean);st.adopted=old[o.adopted]||null;for(const x of o.mine||[]){const q={id:hex7(),s:x.k,c:[0,1,2,3,5][x.c]||0,d:1,p:'solid',a:x.a,y:x.y,n:''};if(SH.includes(x.k)){st.bag.push(enc(q));st.mine.push(q.id)}}}}}catch(e){}
-st.bag=st.bag.filter(q=>RX.test(q));
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
-/* the end of the link: #sara greets Sara, #o=... brings ornaments along, #sara&o=... does both */
-let who='';
-const readLink=()=>{let got=[];who='';for(let p of(location.hash.slice(1)+'&'+location.search.slice(1)).split('&')){if(p.startsWith('o=')){got=dec(p.slice(2));continue}try{p=decodeURIComponent(p)}catch(e){}p=p.replace(/[-_+]+/g,' ').trim();if(!who&&/^[\p{L}\p{M}][\p{L}\p{M}\p{N}'’. \u200c]{0,23}$/u.test(p))who=p.split(' ').filter(Boolean).map(w=>w[0].toUpperCase()+w.slice(1)).join(' ')}
-$('hi').hidden=!who;$('who').textContent=who;document.title=who?`Merry Christmas, ${who}`:'A Christmas tree for you';return got};
+/* ---------- what this visitor keeps: one slot per seed ---------- */
+const KEY='al-christmas-2026-v3',HOME=1225,blank=()=>({bag:[],mine:[],sent:[],opened:[],adopted:null,t:0});
+let store={seeds:{},design:{s:'note',c:2,d:0,p:'stripes',n:''}},seed=HOME,st=blank();
+const readStore=()=>{try{const v=JSON.parse(localStorage.getItem(KEY));return v&&v.seeds?v:null}catch(e){return null}};
+{const v=readStore();if(v){Object.assign(store.design,v.design);store.seeds=v.seeds}
+else try{/* earlier versions kept everything in one place: that becomes seed 1225 */
+const w=JSON.parse(localStorage.getItem('al-christmas-2026-v2')||'null'),o=!w&&JSON.parse(localStorage.getItem('al-christmas-2026')||'null'),z=blank();
+if(w){for(const k of['bag','mine','sent','opened','adopted'])if(w[k])z[k]=w[k];Object.assign(store.design,w.design)}
+if(o){const old=['pip','button','maple','crumb','mochi','marsh'];z.opened=(o.opened||[]).map(i=>old[i]).filter(Boolean);z.adopted=old[o.adopted]||null;for(const x of o.mine||[])if(SH.includes(x.k)){const q={id:hex7(),s:x.k,c:[0,1,2,3,5][x.c]||0,d:1,p:'solid',a:x.a,y:x.y,n:''};z.bag.push(enc(q));z.mine.push(q.id)}}
+if(z.bag.length||z.opened.length)store.seeds[HOME]=z}catch(e){}}
+const save=()=>{const v=readStore();if(v)store.seeds=v.seeds;if(st.bag.length||st.opened.length||st.adopted){st.t=Date.now();store.seeds[seed]=st}else delete store.seeds[seed];
+const rank=k=>(store.seeds[k].mine.length?1e15:0)+(store.seeds[k].t||0);for(const k of Object.keys(store.seeds).sort((a,b)=>rank(b)-rank(a)).slice(40))delete store.seeds[k];try{localStorage.setItem(KEY,JSON.stringify(store))}catch(e){}};
+const useSeed=n=>{seed=n;st=Object.assign(blank(),JSON.parse(JSON.stringify(store.seeds[n]||{})));st.bag=st.bag.filter(q=>RX.test(q));$('seed').value=n};
+const freshSeed=()=>{let n;do n=1000+Math.floor(Math.random()*9000);while(n===HOME||n===seed||store.seeds[n]);return n};
+const saved=()=>Object.keys(store.seeds).filter(k=>store.seeds[k].mine.length&&+k!==seed).sort((a,b)=>store.seeds[b].t-store.seeds[a].t);
+/* the end of the link, joined with &: sara greets Sara, seed=1225 opens that tree, o=... brings wishes along */
+let who='',linkSeed=null;
+const readLink=()=>{let got=[];who='';linkSeed=null;for(let p of(location.hash.slice(1)+'&'+location.search.slice(1)).split('&')){if(p.startsWith('o=')){got=dec(p.slice(2));continue}const q=/^(?:seed=)?(\d{1,6})$/.exec(p);if(q){linkSeed=+q[1];continue}try{p=decodeURIComponent(p)}catch(e){}p=p.replace(/[-_+]+/g,' ').trim();if(!who&&/^[\p{L}\p{M}][\p{L}\p{M}\p{N}'’. \u200c]{0,23}$/u.test(p))who=p.split(' ').filter(Boolean).map(w=>w[0].toUpperCase()+w.slice(1)).join(' ')}
+$('hi').hidden=!who;$('who').textContent=who;document.title=who?`Merry Christmas, ${who}`:'A Christmas tree for you';if(linkSeed===null&&got.length)linkSeed=HOME;return got};
 const fromLink=readLink();
+useSeed(linkSeed===null?freshSeed():linkSeed); /* no seed in the link: a clean tree every time */
 
 /* ---------- the thirteen in the boxes ---------- */
 const FAL=[['درخت دوستی بنشان که کام دل به بار آرد\nنهال دشمنی برکن که رنج بی‌شمار آرد','Plant the tree of friendship: it bears what the heart wants. Pull up the sapling of enmity: it bears only trouble.'],['رسید مژده که ایام غم نخواهد ماند\nچنان نماند، چنین نیز هم نخواهد ماند','Good news came: the days of sorrow will not last. Those did not, and these will not either.']];
@@ -260,7 +273,10 @@ const swarm=(items,m)=>{for(const b of items)b.e=[gs(),gs(),gs()];const im=new T
 {const k=add(tt,new T.LatheGeometry([[1.62,.03],[1.35,.09],[.7,.17],[.25,.34]].map(a=>new T.Vector2(...a)),60),new T.MeshStandardMaterial({color:C('#b3202c'),roughness:.85,side:T.DoubleSide}));k.castShadow=false;add(tt,new T.TorusGeometry(1.62,.07,10,60).rotateX(PI/2),'#fff8f0',0,.05,0)}
 const STY={pine:['#0a3a26','#37945a','#a8d9a0'],frost:['#1f5f63','#8fd0ce','#e9fbfa'],pistachio:['#4c7a2a','#aecf62','#f7ffe0'],lapis:['#17346e','#4f86d6','#e6f0ff']};let sty='pine';
 const setStyle=n=>{sty=n;const[a,b,w]=STY[n].map(C);for(const l of leaves){l.k.copy(a).lerp(b,cl(l.g*.85+l.c*.5-.35));if(l.g>.9&&l.c>.88)l.k.copy(w)}};setStyle('pine');
-const reseed=()=>{for(const l of leaves){l.e=[gs(),gs(),gs(),gs(),gs(),gs()];l.n.setHSL(rnd(),.75,.55).convertSRGBToLinear()}};reseed();
+const mk=a=>()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const pickBy=(q,l)=>{for(const[k,p]of l)if((q-=p)<0)return k;return l[0][0]};
+/* the same seed always gives the same noise, needle color and lights */
+const look=n=>{const v=mk(n),g=()=>Math.sqrt(-2*Math.log(v()||1e-9))*Math.cos(TAU*v()),a=v(),b=v();setStyle(n===HOME?'pine':pickBy(a,[['pine',.52],['frost',.18],['pistachio',.16],['lapis',.14]]));pal=n===HOME?'festive':pickBy(b,[['festive',.5],['candy',.18],['gold',.18],['ice',.14]]);li.pal=PAL[pal].map(C);for(const l of leaves){l.e=[g(),g(),g(),g(),g(),g()];l.n.setHSL(v(),.75,.55).convertSRGBToLinear()}};
 const O=new T.Object3D();O.rotation.order='YXZ';
 const orn=[],bulb0=[];let u=1,sg=0,ns=1;
 const abar=x=>{const f=q=>Math.cos((q+.008)/1.008*PI/2)**2;return cl(f(x)/f(0))};
@@ -319,23 +335,23 @@ const unhang=h=>{orn.splice(orn.indexOf(h),1);go(.7,e=>{h.g.position.y-=.12*e;h.
 /* friends' ornaments merge as a grow-only set: open any two links and you get the union */
 const have=new Set;
 const merge=(list,wt=0)=>{const fresh=list.filter(q=>!have.has(q.slice(0,7)));fresh.forEach((q,i)=>{const o=dec1(q);have.add(o.id);if(!st.bag.includes(q))st.bag.push(q);hang(o,wt+i*.06)});if(fresh.length)save();return fresh};
-const syncUrl=()=>{if(!DB&&!who&&st.bag.length&&self===top)try{history.replaceState(null,'','#o='+pack().join('.'))}catch(e){}};
+const syncUrl=()=>{if(self===top)try{history.replaceState(null,'','#'+[who&&encodeURIComponent(who.replace(/ /g,'-')),'seed='+seed,!DB&&!who&&st.bag.length&&'o='+pack().join('.')].filter(Boolean).join('&'))}catch(e){}};
 const stat=t=>$('stat').textContent=t;
 const canUndo=()=>st.mine.filter(i=>!st.sent.includes(i)).pop();
 let pushT=0;
-const push=async()=>{clearTimeout(pushT);if(!DB)return;for(const id of st.mine.filter(i=>!st.sent.includes(i))){const q=st.bag.find(x=>x.startsWith(id));if(!q)continue;try{const a=await fetch(`${DB.replace(/\/+$/,'')}/ornaments/${Date.now().toString(36)+id}.json`,{method:'PUT',body:JSON.stringify(q),keepalive:true});if(!a.ok)throw 0;st.sent.push(id);save();stat('Saved. The next person will see it.')}catch(e){stat('Could not save it yet. It will try again on your next visit.')}}$('undo').disabled=!canUndo()};
-const pull=async()=>{if(!DB)return[];try{const a=await fetch(`${DB.replace(/\/+$/,'')}/ornaments.json?orderBy=%22%24key%22&limitToLast=80`),j=await a.json();return Object.values(j||{}).filter(q=>RX.test(q))}catch(e){return[]}};
-const addMine=(a,y)=>{const o={...st.design,n:clean(st.design.n),id:hex7(),a,y},q=enc(o);have.add(o.id);st.bag.push(q);st.mine.push(o.id);hang(dec1(q));save();syncUrl();$('undo').disabled=false;ding(880+rnd()*400);line(`<span class="c">[main ${o.id}]</span> wish(<span class="s">"${esc(o.n)}"</span>)`);D.n=$('wish').value='';save();design();
-if(DB){stat(`Hung as ${o.id}. Saving it for the next person…`);clearTimeout(pushT);pushT=setTimeout(push,8000)}else stat(`Hung as ${o.id}. Press Pass it on and the next person sees it too.`)};
+const push=async()=>{clearTimeout(pushT);if(!DB)return;for(const id of st.mine.filter(i=>!st.sent.includes(i))){const q=st.bag.find(x=>x.startsWith(id));if(!q)continue;try{const a=await fetch(`${DB.replace(/\/+$/,'')}/trees/${seed}/${Date.now().toString(36)+id}.json`,{method:'PUT',body:JSON.stringify(q),keepalive:true});if(!a.ok)throw 0;st.sent.push(id);save();stat('Saved. The next person will see it.')}catch(e){stat('Could not save it yet. It will try again on your next visit.')}}$('undo').disabled=!canUndo()};
+const pull=async()=>{if(!DB)return[];try{const a=await fetch(`${DB.replace(/\/+$/,'')}/trees/${seed}.json?orderBy=%22%24key%22&limitToLast=80`),j=await a.json();return Object.values(j||{}).filter(q=>RX.test(q))}catch(e){return[]}};
+const addMine=(a,y)=>{const o={...D,n:clean(D.n),id:hex7(),a,y},q=enc(o);have.add(o.id);st.bag.push(q);st.mine.push(o.id);hang(dec1(q));save();syncUrl();$('undo').disabled=false;ding(880+rnd()*400);line(`<span class="c">[main ${o.id}]</span> wish(<span class="s">"${esc(o.n)}"</span>)`);D.n=$('wish').value='';save();design();
+if(DB){stat(`Hung as ${o.id}. Saving it for the next person…`);clearTimeout(pushT);pushT=setTimeout(push,8000)}else stat(`Hung, and saved on seed ${seed}. Press Pass it on and the next person sees it too.`)};
 $('undo').onclick=()=>{const id=canUndo();if(!id)return;const h=orn.find(x=>x.o.id===id);if(h)unhang(h);st.mine=st.mine.filter(i=>i!==id);st.bag=st.bag.filter(q=>!q.startsWith(id));save();syncUrl();$('undo').disabled=!canUndo();stat('git revert '+id)};
 addEventListener('pagehide',push);
-$('pass').onclick=async()=>{await push();const url=BASE+(DB||!st.bag.length?'':'#o='+pack().join('.')),n=pack().length,text='Hang a wish on this tree and pass it on:';
+$('pass').onclick=async()=>{await push();const url=BASE+'#seed='+seed+(DB||!st.bag.length?'':'&o='+pack().join('.')),n=pack().length,text='Hang a wish on this tree and pass it on:';
 if(matchMedia('(pointer:coarse)').matches&&navigator.share){try{await navigator.share({title:'A Christmas tree for you',text,url});return}catch(e){if(e.name==='AbortError')return}}
 try{await navigator.clipboard.writeText(url);stat(DB?'Link copied. Everyone sees the same tree.':n?`Link copied, with ${n} ornament${n>1?'s':''} inside it. Send it to the next person.`:'Link copied. Hang a wish first to send it along.')}catch(e){const a=document.createElement('a');a.href=a.textContent=url;a.style.cssText='color:inherit;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap';$('stat').replaceChildren('Press and hold this link to copy it:',a)}};
 
 /* the designer */
 const IC={ball:'<circle cx="12" cy="13.5" r="7.500"/><rect x="10" y="2.500" width="4" height="4" rx="1"/>',star:'<path d="m12 2.500 2.900 6.100 6.600.8-4.900 4.600 1.300 6.600L12 17.300l-5.900 3.300 1.300-6.600L2.500 9.400l6.600-.8z"/>',heart:'<path d="M12 20.500C2 13.500 4 5 8.500 5 10.500 5 12 7 12 7s1.500-2 3.500-2C20 5 22 13.500 12 20.500z"/>',bell:'<path d="M12 3c4 0 5 3 5 7 0 3.500 2.500 5 2.500 7h-15c0-2 2.500-3.500 2.500-7 0-4 1-7 5-7z"/><circle cx="12" cy="19" r="2.200"/>',note:'<path fill-rule="evenodd" d="M3 5h18v14H3zM6.500 9v1.800h11V9zM6.500 13v1.800h7V13z"/>',cane:'<path d="M9 21V8a4 4 0 0 1 8 0v1" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>',cube:'<path d="m12 2.500 8.500 4.700L12 12 3.500 7.200zM3 8.700l8.200 4.700v8.300L3 17zM21 8.700l-8.200 4.700v8.300L21 17z"/>',anar:'<circle cx="12" cy="14" r="7.500"/><path d="m8 2.500 2.500 1.800L12 2l1.500 2.300L16 2.500l-1 5H9z"/>',boteh:'<path d="M11 21.500c5 0 7.500-3.800 6-7.300-1.200-2.700-4-4-2-11.200C8 4 3.800 9.500 4 14.500c.2 4.300 3 7 7 7z"/>'};
-const D=st.design,radio=(id,list,key,val)=>{$(id).innerHTML=list;$(id).onclick=e=>{const b=e.target.closest('button');if(!b)return;D[key]=val(+b.dataset.i);save();design()}};
+const D=store.design,radio=(id,list,key,val)=>{$(id).innerHTML=list;$(id).onclick=e=>{const b=e.target.closest('button');if(!b)return;D[key]=val(+b.dataset.i);save();design()}};
 radio('o-s',SH.slice(0,8).map((k,i)=>`<button role="radio" data-i="${i}" aria-label="${{note:'paper note',cane:'candy cane',anar:'pomegranate',boteh:'boteh (paisley)'}[k]||k}" title="${k}"><svg viewBox="0 0 24 24" fill="currentColor">${IC[k]}</svg></button>`).join(''),'s',i=>SH[i]);
 for(const[id,k]of[['o-c','c'],['o-d','d']])radio(id,COL.map((h,i)=>`<button role="radio" data-i="${i}" aria-label="${CN[i]}" title="${CN[i]}" style="background:${h}"></button>`).join(''),k,i=>i);
 radio('o-p',PAT.map((k,i)=>`<button role="radio" data-i="${i}" aria-label="${k}" title="${k}"></button>`).join(''),'p',i=>PAT[i]);
@@ -426,7 +442,7 @@ burst(wp(b.g,b.h+.2),60,nice);[784,988,1175,1568].forEach((f,k)=>setTimeout(()=>
 meet(i);line(hl(`gifts.pop("${m}")`));say(left?`len(gifts) == ${left}`:'len(gifts) == 0. Everybody dance.');if(!left)setTimeout(()=>dance=7,900)}
 const popLid=(b,quick)=>{const l=b.lid,y=l.position.y;if(quick){l.visible=false;return}go(1.0,e=>{l.position.set(0,y+Math.sin(e*PI*.75)*2.2,-1.6*e);l.rotation.set(-e*5,0,e*2);l.scale.setScalar(Math.max(.001,1-cl(e*2-1)))},{ease:t=>t}).then(()=>l.visible=false)};
 const wish=()=>{const v=wp(starG);burst(v,90,['#ffe08a','#fff3e2','#ffc04a'],1.15);li.pulse=1.6;[1047,1319,1568,2093].forEach((f,k)=>setTimeout(()=>ding(f),k*110))};
-let built=false,tipOn=false,cfg=1,storm=false,pal='festive';
+let armed=null,built=false,tipOn=false,cfg=1,storm=false,pal='festive';
 const lightsOn=()=>{bulbs.visible=glows.visible=true;const a=li.on;return go(1.4,e=>{li.on=mix(a,1,e);setMood(mix(mood.v,1,e))})};
 const lightsOff=()=>{const a=li.on,m=mood.v;return go(1,e=>{li.on=mix(a,0,e);setMood(mix(m,0,e))})};
 const drop=()=>Promise.all(gifts.map((b,i)=>{b.g.visible=true;b.g.position.y=9;return go(1.15,e=>{b.g.position.y=9*(1-e)},{ease:bounce,wait:i*.09})}));
@@ -444,7 +460,7 @@ $('t').onchange=()=>{if(u>.05)say('denoise() brings it back')};
 const CH=[
 [()=>'write_wish()',()=>{tab('o')}],
 [()=>'denoise()',async()=>{if(u<.01)return'Already clean. Drag t to add noise.';await denoise();return'x_0 recovered'}],
-[()=>'resample(seed)',async()=>{const k=Object.keys(STY),n=k[(k.indexOf(sty)+1)%k.length],sd=Math.floor(Math.random()*9000)+1000;await toT(1,.7);reseed();setStyle(n);await denoise(3);return`seed=${sd}, mode="${n}"`}],
+[()=>'saved_seeds()',()=>{const l=saved();return l.length?'Your other trees: seed '+l.slice(0,12).join(', '):'No other saved trees. Hang a wish and this seed keeps it.'}],
 [()=>`cfg(w=${cfg>1?1:15})`,()=>{cfg=cfg>1?1:15;const a=li.gain,b=cfg>1?2.3:1,z=starG.scale.x,y=cfg>1?1.7:1;needles.material.emissive.copy(C(cfg>1?'#1c9a4a':'#000000'));needles.material.emissiveIntensity=.5;go(.9,e=>{li.gain=mix(a,b,e);starG.scale.setScalar(mix(z,y,e))});return cfg>1?'Oversaturated, as expected.':'Back on the data manifold.'}],
 [()=>{const k=Object.keys(PAL);return`lights.color("${k[(k.indexOf(pal)+1)%k.length]}")`},()=>{const k=Object.keys(PAL);pal=k[(k.indexOf(pal)+1)%k.length];li.pal=PAL[pal].map(C);li.pulse=1;if(li.on<.5)lightsOn()}],
 [()=>playing?'music.stop()':'music.play()',()=>{music(!playing);return playing?'fourier would approve':''}],
@@ -454,6 +470,7 @@ const CH=[
 [()=>'star.wish()',()=>{wish();return'wish enqueued'}],
 [()=>storm?'snow.calm()':'snow.storm()',()=>{storm=!storm;snow.to=storm?NS:800;snow.windTo=storm?5:0;return storm?'snr is dropping':''}],
 [()=>'tree.spin()',()=>{vel=9;return'spin 1/2 would need two turns'}],
+[()=>'tree.reset()',async()=>{const w=st.mine.length,g=st.opened.length;if(!st.bag.length&&!g&&!st.adopted)return'Nothing to reset. This tree is clean.';if(armed!==seed){armed=seed;return`Run it again to erase everything on seed ${seed}: ${st.bag.length} wish${st.bag.length===1?'':'es'}, ${g} opened gift${g===1?'':'s'}.`}armed=null;if(gifts.some(b=>b.busy))return'A gift is still opening. Try again.';st=blank();save();await goSeed(seed)}],
 [()=>li.on>.5?'lights.off()':'lights.on()',async()=>{await(li.on>.5?lightsOff():lightsOn())}]];
 const chips=()=>{[...$('chips').children].forEach((b,i)=>b.textContent=CH[i][0]())};
 $('chips').innerHTML=CH.map((_,i)=>`<button type="button" data-i="${i}"></button>`).join('');chips();
@@ -475,11 +492,11 @@ $('psave').onclick=()=>card&&keep(card,'christmas-postcard.jpg');
 async function postcard(i){try{await Promise.all([document.fonts.load('80px Shrikhand'),document.fonts.load('36px Figtree'),document.fonts.load('600 36px Figtree'),document.fonts.load('600 36px Vazirmatn','چای'),document.fonts.load('24px "JetBrains Mono"')])}catch(e){}
 const W=1080,H=1560;let k=document.createElement('canvas');const c=k.getContext('2d'),p=PETS[i];k.width=W;k.height=H;const art=portrait(i);
 const e0=el;el=.13;aim(W,950,{x:0,y:20,w:W,h:900});c.drawImage(shoot(W,950,sc,cam),0,0);el=e0;layout();
-c.fillStyle='#fff3e2';c.font='24px "JetBrains Mono", monospace';c.fillText('x_0 = denoise(torch.randn('+leaves.length+', 3))',32,48);c.fillRect(0,950,W,H-950);c.beginPath();c.fillStyle='#a81d2b';c.arc(870,1130,175,0,7);c.fill();c.drawImage(art,870-215,1105-215,430,430);
+c.fillStyle='#fff3e2';c.font='24px "JetBrains Mono", monospace';c.fillText('x_0 = denoise(torch.randn('+leaves.length+', 3))   seed='+seed,32,48);c.fillRect(0,950,W,H-950);c.beginPath();c.fillStyle='#a81d2b';c.arc(870,1130,175,0,7);c.fill();c.drawImage(art,870-215,1105-215,430,430);
 c.fillStyle='#a81d2b';c.font='400 62px Shrikhand, Vazirmatn, Georgia';let y=wrapText(c,'Merry Christmas'+(who?', '+who:''),56,1034,610,66);
 c.fillStyle='#2a0a10';c.font='600 32px Figtree, sans-serif';y=wrapText(c,`You adopted ${p.n} the ${p.k}.`,56,y+2,570,40);c.font='400 32px Figtree, sans-serif';if(p.fa){c.save();c.direction='rtl';c.textAlign='left';c.fillStyle='#18503c';c.font=`600 ${p.fal?26:32}px Vazirmatn, Tahoma, sans-serif`;for(const q of(p.fal?p.fa.split('\n').slice(0,1):[p.fa])){c.fillText(q,56,y+4);y+=44}c.restore();c.fillStyle='#2a0a10';c.font='400 28px Figtree, sans-serif'}y=wrapText(c,p.w,56,y+2,570,p.fa?35:40);c.fillStyle='#a81d2b';c.font='400 34px Shrikhand, Georgia';c.fillText('From Al, Christmas 2026',56,y+18);{const h=Math.max(1350,Math.round(y+62)),q=document.createElement('canvas');q.width=W;q.height=h;q.getContext('2d').drawImage(k,0,0);k=q};
 $('ppic').src=k.toDataURL('image/jpeg',.92);k.toBlob(b=>card=b,'image/jpeg',.92);$('ppic').alt=`Postcard: ${p.n} the ${p.k} in front of the Christmas tree`;$('post').hidden=false;$('psave').focus({preventScroll:true})}
-$('adopt').onclick=()=>{const first=st.adopted!==PETS[cur].m;st.adopted=PETS[cur].m;save();const q=pets[cur];q.hop=1;love(q.p);if(first){burst(wp(q.p,1),50,nice);say(`${PETS[cur].m}.owner = "you"`)}setTimeout(()=>{unmeet();postcard(cur)},first&&!still?900:0)};
+$('adopt').onclick=()=>{const first=st.adopted!==PETS[cur].m;st.adopted=PETS[cur].m;save();syncUrl();const q=pets[cur];q.hop=1;love(q.p);if(first){burst(wp(q.p,1),50,nice);say(`${PETS[cur].m}.owner = "you"`)}setTimeout(()=>{unmeet();postcard(cur)},first&&!still?900:0)};
 const unpost=()=>$('post').hidden=true;$('pclose').onclick=unpost;$('post').onclick=e=>{if(e.target===$('post'))unpost()};
 addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('post').hidden)unpost();else unmeet()}});
 
@@ -520,24 +537,40 @@ gl.render(sc,cam)};
 /* ---------- the program ---------- */
 const type=async t=>{const d=line('');if(!still)for(let i=1;i<=t.length;i++){d.innerHTML=hl(t.slice(0,i));await wait(.02)}d.innerHTML=hl(t);$('log').scrollTop=1e6};
 const SEEDS=[['ball',.2,1.3,0,1,'solid'],['ball',1.3,2.1,1,0,'stripes'],['bell',-.7,1.9,1,2,'solid'],['cube',-1.5,1.3,5,2,'bits'],['heart',.62,2.75,0,2,'solid'],['ball',-.35,3.1,2,6,'tile'],['cane',-1.1,2.7,2,0,'stripes'],['star',.9,1.5,1,2,'solid'],['ball',.25,3.9,5,2,'tile'],['anar',-.25,1.2,0,1,'solid'],['ball',2.4,1.5,2,5,'noise'],['ball',3.3,2.3,0,2,'dots'],['cane',-2.4,1.9,2,0,'stripes'],['boteh',2.7,3.1,6,1,'dots'],['anar',-2,3.2,0,1,'solid'],['ball',4,1.2,7,2,'stripes'],['star',-.75,3.8,1,2,'solid'],['note',.08,2.15,2,0,'stripes','خنده هاتون مانا'],['note',-.85,1.45,2,5,'tile','سلامتی و دل خوش'],['note',1.05,3.05,2,4,'dots','more sleep']];
+/* every seed decorates its own way; the notes stay the same. Seed 1225 is the original tree */
+const decor=n=>{if(n===HOME)return SEEDS;const v=mk(n^0x5bd1e9),any=l=>l[v()*l.length|0];return SEEDS.map(q=>{if(q[0]==='note')return q;const c=v()*8|0;return[any(['ball','ball','ball','star','heart','bell','cane','cube','anar','boteh']),q[1]+(v()-.5)*.3,q[2]+(v()-.5)*.24,c,(c+1+(v()*7|0))%8,any(PAT)]})};
 /* a sign near the top of the tree with the name from the link */
 const nameSign=()=>{const old=orn.find(h=>h.o.sign);if(old)unhang(old);if(who)hang({id:'',sign:1,s:'note',a:0,y:3.42,c:0,d:1,p:'stripes',n:'Merry Christmas '+who},.2,2)};
-async function program(){
-const db=pull();try{await Promise.race([document.fonts.load('600 36px "JetBrains Mono"'),wait(1.5)])}catch(e){}
-snow.to=250;await type(`x = torch.randn(${leaves.length}, 3)`);await type('tree = denoise(x, steps=1000)');
-await toT(0,3.8,true);go(.6,e=>starG.scale.setScalar(Math.max(.001,e)),{ease:back});
-SEEDS.filter(q=>!(who&&q[0]==='ball'&&Math.abs(q[1])<.4&&q[2]>3)).forEach(([k,a,y,c,d,p,n],i)=>hang({id:'',s:k,a,y,c,d,p,n:n||''},i*.04,n?1.5:1.05));
-const kept=st.bag.slice();merge(kept,.6);const came=merge(fromLink,.9),stored=merge(await db,.9),n=came.length+stored.length;syncUrl();$('undo').disabled=!canUndo();
-await type('lights.on()');await lightsOn();if(who){nameSign();await type(`merry_christmas("${who}")`)}
-await type('gifts.drop(0b1101)');for(const m of st.opened){const b=gifts[at(m)];if(b){popLid(b,true);b.open=true}}
-await drop();for(const m of st.opened)if(pets[at(m)])land(pets[at(m)]);
+async function grow(got,first){
+const db=pull();snow.to=250;await type(`torch.manual_seed(${seed})`);await type(`tree = denoise(torch.randn(${leaves.length}, 3))`);
+await toT(0,first?3.8:2.6,true);if(first)go(.6,e=>starG.scale.setScalar(Math.max(.001,e)),{ease:back});
+decor(seed).filter(q=>!(who&&q[0]!=='note'&&Math.abs(q[1])<.5&&q[2]>2.9)).forEach(([k,a,y,c,d,p,n],i)=>hang({id:'',s:k,a,y,c,d,p,n:n||''},i*.04,n?1.5:1.05));
+const kept=st.bag.slice();merge(kept,.6);const came=merge(got,.9),stored=merge(await db,.9),n=came.length+stored.length;if(st.bag.length)syncUrl();$('undo').disabled=!canUndo();
+if(li.on<.5){await type('lights.on()');await lightsOn()}if(who){nameSign();await type(`merry_christmas("${who}")`)}
+await type('gifts.drop(0b1101)');const was=st.opened.filter(m=>at(m)>=0);for(const m of was){const b=gifts[at(m)];popLid(b,true);b.open=true}
+await drop();for(const m of was)land(pets[at(m)]);
 snow.to=storm?NS:800;built=true;$('t').disabled=false;chips();
 if(n)say(`git pull: ${n} new wish${n>1?'es':''} from the last person. print(wishes) to read them.`);
-say(st.opened.length>=PETS.length?'Welcome back. All 13 are awake.':st.opened.length?`Welcome back. len(gifts) == ${PETS.length-st.opened.length}`:'0b1101 = 13 gifts. Half are round the back, so drag to spin.');
-if(!st.opened.length){tipOn=true;$('tip').hidden=false}
-if(DB){push();setInterval(async()=>{if(!document.hidden)merge(await pull())},30000)}}
-addEventListener('hashchange',()=>{const was=who,f=merge(readLink());if(built&&who!==was)nameSign();if(f.length){say(`git pull: ${f.length} new`);syncUrl()}});
-setMood(0);setT(1);layout();requestAnimationFrame(frame);
+if(kept.length||was.length)say(`Welcome back to seed ${seed}. Gifts left: ${PETS.length-was.length}`);else say('0b1101 = 13 gifts. Half are round the back, so drag to spin.');
+if(first&&saved().length)say('Your other trees: seed '+saved().slice(0,8).join(', '));
+if(!was.length){tipOn=true;$('tip').hidden=false}}
+/* switch to another seed: put everything away, go back to noise, and sample again */
+async function goSeed(n,got=[]){if(!built)return;if(gifts.some(b=>b.busy))return say('A gift is still opening. Try again.');await push();built=false;$('t').disabled=true;tipOn=false;$('tip').hidden=true;$('tag').hidden=true;tagFor=null;armed=null;dance=0;unmeet();unpost();
+const v=readStore();if(v)store.seeds=v.seeds;useSeed(n);syncUrl();have.clear();
+for(const h of orn.splice(0)){const z=h.g.scale.x;go(.5,e=>h.g.scale.setScalar(Math.max(.001,z*(1-e)))).then(()=>tree.remove(h.g))}
+pets.forEach(q=>{if(!q.out)return;q.out=false;q.hop=0;go(.45,e=>q.p.scale.setScalar(Math.max(.001,.92*(1-e)))).then(()=>q.p.visible=false)});
+gifts.forEach(b=>go(.45,e=>b.g.scale.setScalar(Math.max(.001,1-e))).then(()=>b.g.visible=false));
+await toT(1,1.1);gifts.forEach(b=>{b.g.visible=false;b.g.scale.setScalar(1);b.g.rotation.z=0;b.open=false;b.lid.visible=true;b.lid.position.set(0,b.h+.02,0);b.lid.rotation.set(0,0,0);b.lid.scale.setScalar(1)});
+look(n);setT(1);await grow(got)}
+$('sf').onsubmit=e=>{e.preventDefault();$('seed').blur();const n=parseInt($('seed').value.replace(/\D/g,''),10);if(!built||!isFinite(n)||n===seed){$('seed').value=seed;return}goSeed(n)};
+$('seed').onfocus=()=>$('seed').select();
+$('newseed').onclick=()=>goSeed(freshSeed());
+async function program(){
+try{await Promise.race([document.fonts.load('600 36px "JetBrains Mono"'),wait(1.5)])}catch(e){}
+if(linkSeed!==null)syncUrl();await grow(fromLink,true);
+if(DB){push();setInterval(async()=>{if(!document.hidden&&built)merge(await pull())},30000)}}
+addEventListener('hashchange',()=>{const was=who,got=readLink();if(linkSeed!==null&&linkSeed!==seed){if(built)goSeed(linkSeed,got);else location.reload();return}const f=built?merge(got):[];if(built&&who!==was)nameSign();if(f.length){say(`git pull: ${f.length} new`);syncUrl()}});
+look(seed);setMood(0);setT(1);layout();requestAnimationFrame(frame);
 program();
 }
 }
